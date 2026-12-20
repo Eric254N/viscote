@@ -201,7 +201,6 @@
             <h1>${h.title}</h1>
             <p class="hero-lead">${h.lead}</p>
             <p class="hero-sub">${h.sub}</p>
-            <ul class="hero-trust mono">${h.trust.map((x) => `<li>${x}</li>`).join("")}</ul>
             <div class="hero-actions">
               <a href="contact.html" class="btn-brand">Talk To An Engineer <i class="bi bi-arrow-right"></i></a>
               <a href="projects.html" class="btn-outline-light">View Our Projects</a>
@@ -280,7 +279,7 @@
           <p class="lead-text">${f.text}</p>
           <a href="service.html?s=${f.slug}" class="btn-brand">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><div class="media-frame"><img src="${f.image}" alt="Self-levelling epoxy floor at SPIRO Headquarters" loading="lazy"></div></div>`;
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame"><img src="${f.image}" alt="Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi" loading="lazy"></div><figcaption class="photo-cap">Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi</figcaption></figure></div>`;
     },
     "stats": (el) => (el.innerHTML = HOME.stats.map((s) => `
       <div class="col-6 col-lg-3"><div class="stat"><span class="stat-num" data-count="${s.value}" data-suffix="${s.suffix}">${s.value}${s.suffix}</span><span class="stat-label">${s.label}</span></div></div>`).join("")),
@@ -354,7 +353,7 @@
       <section class="section detail-intro">
         <div class="container-xl">
           <div class="row g-5 align-items-center">
-            <div class="col-lg-6" data-aos="fade-up"><div class="media-frame tall"><img src="${s.image}" alt="${s.title}"></div></div>
+            <div class="col-lg-6" data-aos="fade-up"><figure class="photo-fig"><div class="media-frame tall"><img src="${s.image}" alt="${s.imageCaption || s.title}"></div>${s.imageCaption ? `<figcaption class="photo-cap">${s.imageCaption}</figcaption>` : ""}</figure></div>
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
               <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <a href="services.html">Services</a> <i class="bi bi-chevron-right"></i> <span>${s.title}</span></nav>
               <p class="eyebrow"><i class="bi ${s.icon}"></i> ${s.short}</p>
@@ -368,7 +367,7 @@
       <div data-render="info-bar"></div>
       <section class="section text-center" data-bar="services">
         <div class="container-xl narrow" data-aos="fade-up"><h2>${s.subTitle}</h2><p class="lead-text">${s.subText}</p></div>
-        <div class="container-xl mt-5" data-aos="fade-up"><div class="media-frame wide"><img src="${s.wide}" alt="" loading="lazy"></div></div>
+        ${s.wide ? `<div class="container-xl mt-5" data-aos="fade-up"><div class="media-frame wide"><img src="${s.wide}" alt="" loading="lazy"></div></div>` : ""}
       </section>
       <section class="section pt-0 anatomy-wrap">
         <div class="container-xl">
@@ -379,8 +378,8 @@
       <section class="section pt-0">
         <div class="container-xl">
           <div class="row g-5 align-items-center">
-            <div class="col-lg-5" data-aos="fade-up"><div class="media-frame"><img src="${s.side}" alt="" loading="lazy"></div></div>
-            <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            ${s.side ? `<div class="col-lg-5" data-aos="fade-up"><figure class="photo-fig"><div class="media-frame"><img src="${s.side}" alt="${s.sideCaption || ""}" loading="lazy"></div>${s.sideCaption ? `<figcaption class="photo-cap">${s.sideCaption}</figcaption>` : ""}</figure></div>` : ""}
+            <div class="${s.side ? "col-lg-7" : "col-lg-9"}" data-aos="fade-up" data-aos-delay="100">
               <h2 class="h-md">${s.benefitsTitle}</h2>
               <p>${s.benefitsIntro}</p>
               <ol class="num-list">${s.benefits.map((b) => `<li><strong>${b[0]}:</strong> ${b[1]}</li>`).join("")}</ol>

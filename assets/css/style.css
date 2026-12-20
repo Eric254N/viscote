@@ -618,10 +618,7 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 .photo-hero .kicker { color: var(--sky); margin-bottom: 18px; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
 .photo-hero h1 { color: #fff; font-size: clamp(44px, 5.2vw + 8px, 88px); letter-spacing: -.04em; line-height: 1.02; margin-bottom: 22px; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 .photo-hero .hero-lead { font-size: clamp(19px, .7vw + 14px, 24px); font-weight: 500; color: #fff; max-width: 620px; margin-bottom: 12px; }
-.photo-hero .hero-sub { font-size: clamp(16px, .3vw + 14px, 18px); color: rgba(255, 255, 255, .82); max-width: 580px; margin-bottom: 22px; }
-.hero-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0 0 32px; color: var(--sky); font-size: 13px; letter-spacing: .04em; }
-.hero-trust li { display: flex; align-items: center; gap: 8px; }
-.hero-trust li::before { content: ""; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); }
+.photo-hero .hero-sub { font-size: clamp(16px, .3vw + 14px, 18px); color: rgba(255, 255, 255, .82); max-width: 580px; margin-bottom: 32px; }
 @media (max-width: 767.98px) {
   .photo-hero { min-height: 560px; }
   .photo-hero-bg { background-image: var(--hero-img-tall); background-position: center 70%; }
@@ -630,3 +627,8 @@ body.header-hidden .info-bar-wrap { top: 12px; }
   .photo-hero-inner { padding-top: 64px; padding-bottom: 72px; }
   .photo-hero .hero-actions a { flex: 1 1 100%; }
 }
+
+/* Photo captions: say exactly what and where each VisCote photo shows */
+.photo-fig { margin: 0; }
+.photo-cap { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--muted, #55606e); display: flex; gap: 10px; align-items: flex-start; }
+.photo-cap::before { content: ""; flex: 0 0 auto; width: 18px; height: 2px; margin-top: 9px; background: var(--red); }

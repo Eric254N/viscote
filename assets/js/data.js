@@ -50,7 +50,6 @@ const HOME = {
     title: "Engineering Reimagined",
     lead: "Resin Flooring, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
     sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
-    trust: ["Led by an EBK-registered engineer", "Active in 6 East African countries", "Founded in Nairobi, 2023"],
   },
   proof: [
     ["6", "East African countries"],
@@ -92,7 +91,8 @@ const SERVICES = [
     slug: "resin-flooring", title: "Resin & Cementitious Flooring", short: "Industrial Flooring Systems",
     icon: "bi-grid-3x3-gap",
     summary: "Heavy-duty epoxy, polyurethane, antistatic and screed floors for industry, labs and showrooms.",
-    image: local("spiro-hq.webp"), wide: unsplash("1553413077-190dd305871c", 1800), side: local("pharma-pu.webp"),
+    image: local("spiro-hq.webp"), imageCaption: "Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi",
+    side: local("pharma-pu.webp"), sideCaption: "Hygienic polyurethane floor in a production corridor at Piston Pharma, Kampala",
     heading: "Cementitious & Resin Flooring Systems",
     intro: [
       "We install heavy-duty industrial flooring, self-levelling epoxies, antistatic coatings and specialised structural screeds, engineered for durability, sanitation and resistance to industrial traffic.",
@@ -118,7 +118,7 @@ const SERVICES = [
     slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection",
     icon: "bi-droplet-half",
     summary: "Membranes and coatings for bridge decks, basements, roof slabs and chemical tanks.",
-    image: local("stadium.webp"), wide: unsplash("1503594384566-461fe158e797", 1800), side: local("bridge-deck.webp"),
+    image: local("bridge-deck.webp"), imageCaption: "VisCote' crew applying the waterproofing system to the Dongo Kundu bridge deck, Mombasa",
     heading: "Waterproofing Systems For Every Structure",
     intro: [
       "We provide comprehensive structural protection, from heavy civil bridge decks to deep sub-surface basements, roof slabs and chemical retaining tanks.",
@@ -144,7 +144,7 @@ const SERVICES = [
     slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes",
     icon: "bi-paint-bucket",
     summary: "Commercial, structural, protective and decorative finishes built for long-term exposure.",
-    image: local("turkana-court.webp"), wide: unsplash("1517581177682-a085bb7ffb15", 1800), side: local("turkana-court.webp"),
+    image: local("turkana-court.webp"), imageCaption: "VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana",
     heading: "Premium Paint Works & Protective Coatings",
     intro: [
       "We apply high-grade commercial, structural, protective and aesthetic surface finishes using premium chemical formulations tailored for long-term environmental exposure.",

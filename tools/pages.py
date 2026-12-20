@@ -170,7 +170,7 @@ PAGES = {
               <p>To redefine expectations in the construction chemical field by delivering flawless specialised applications, building enduring stakeholder trust, and engineering resilient solutions that withstand the test of time and environment.</p>
             </div>
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><div class="media-frame tall"><img src="assets/img/turkana-court.webp" alt="VisCote' crew line-marking a coated sports court in Turkana"></div></div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame tall"><img src="assets/img/turkana-court.webp" alt="VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana"></div><figcaption class="photo-cap">VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana</figcaption></figure></div>
         </div>
       </div>
     </section>
