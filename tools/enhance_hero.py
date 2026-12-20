@@ -1,3 +1,10 @@
+"""CURRENT HERO PHOTO: made with AI upscaling, not this script (20 Dec 2026).
+The live hero-floor.webp / hero-floor-tall.webp were upscaled 4x with Real-ESRGAN
+(realesrgan-ncnn-vulkan, official xinntao/Real-ESRGAN release v0.2.5.0, model realesrgan-x4plus):
+    realesrgan-ncnn-vulkan.exe -i 6.jpg -o hero-ai-x4.png -n realesrgan-x4plus -s 4
+then colour x1.10, contrast x1.05, gentle unsharp (r1.0, 30%), and a 16:9 crop from 30% down for the wide version.
+This script is the classic (non-AI) fallback.
+"""
 """Stronger edit of the small hero photo (387x516).
 
 1. edge-preserving smoothing (numpy bilateral-style) to remove JPEG blocks without blurring edges
