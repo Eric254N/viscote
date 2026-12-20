@@ -62,6 +62,15 @@ const HOME = {
   // colour-graded to the brand blue with tools/grade_hero_stock.py. Wide for tablets/computers, tall for phones.
   heroImage: local("hero-hall.webp"),
   heroImageTall: local("hero-hall-tall.webp"),
+  // Hero slideshow (switches every 5 s). All photos: Unsplash License, free for commercial use.
+  //  2 Waterproofing: unsplash.com/photos/ce2r9sPR_9E · 3 Concrete flooring: unsplash.com/photos/Sh5uyOA-yRM
+  //  4 Paint works: unsplash.com/photos/h2tPZnGUpo4 · Cut to 16:9 (and 3:4 for phones) from the originals.
+  heroSlides: [
+    { label: "Resin flooring", wide: local("hero-hall.webp"), tall: local("hero-hall-tall.webp"), pos: "center 60%", tallPos: "center 70%" },
+    { label: "Waterproofing", wide: local("hero-waterproofing.webp"), tall: local("hero-waterproofing-tall.webp"), pos: "center 45%", tallPos: "62% center" },
+    { label: "Concrete flooring", wide: local("hero-concrete.webp"), tall: local("hero-concrete-tall.webp"), pos: "center center", tallPos: "center center" },
+    { label: "Paint works", wide: local("hero-paint.webp"), tall: local("hero-paint-tall.webp"), pos: "center 40%", tallPos: "60% center" },
+  ],
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
