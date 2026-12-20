@@ -58,8 +58,10 @@ const HOME = {
     ["EBK", "Registered civil engineer as Managing Director"], // EBK registration confirmed current by the client, 19 Dec 2026
     ["3", "Specialist domains: flooring, waterproofing, coatings"],
   ],
-  heroImage: local("hero-floor.webp"),        // wide 16:9 edit for tablets and computers
-  heroImageTall: local("hero-floor-tall.webp"), // full portrait edit for phones
+  // Hero background: Unsplash photo by Tommy Bond (unsplash.com/photos/SlpgFJWArNE, Unsplash License: free commercial use),
+  // colour-graded to the brand blue with tools/grade_hero_stock.py. Wide for tablets/computers, tall for phones.
+  heroImage: local("hero-hall.webp"),
+  heroImageTall: local("hero-hall-tall.webp"),
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
