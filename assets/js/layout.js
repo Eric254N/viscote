@@ -334,7 +334,8 @@
     "contact-info": (el) => (el.innerHTML = `
       <li><span class="ci-icon"><i class="bi bi-telephone-fill"></i></span><div><strong>Call us</strong>${SITE.phones.map((p) => `<a href="tel:${p.href}">${p.label}</a>`).join("")}</div></li>
       <li><span class="ci-icon"><i class="bi bi-send-fill"></i></span><div><strong>Email us</strong><a href="mailto:${SITE.email}">${SITE.email}</a></div></li>
-      <li><span class="ci-icon"><i class="bi bi-geo-alt-fill"></i></span><div><strong>Visit us</strong><span>${SITE.office.join("<br>")}</span><span class="muted">${SITE.postal}</span></div></li>${SITE.hours ? `
+      <li><span class="ci-icon"><i class="bi bi-geo-alt-fill"></i></span><div><strong>Visit us</strong><span>${SITE.office.join("<br>")}</span><span class="muted">${SITE.postal}</span></div></li>${SITE.linkedin ? `
+      <li><span class="ci-icon"><i class="bi bi-linkedin"></i></span><div><strong>Follow us</strong><a href="${SITE.linkedin}" target="_blank" rel="noopener">VisCote' on LinkedIn</a></div></li>` : ""}${SITE.hours ? `
       <li><span class="ci-icon"><i class="bi bi-clock-fill"></i></span><div><strong>Working hours</strong><span>${SITE.hours}</span></div></li>` : ""}`),
     "cta-band": (el) => (el.outerHTML = ctaBand()),
   };
@@ -446,6 +447,7 @@
               <a href="tel:${phone1.href}" aria-label="Call us"><i class="bi bi-telephone-fill"></i></a>
               ${SITE.whatsapp ? `<a href="https://wa.me/${SITE.whatsapp}" aria-label="WhatsApp us" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>` : ""}
               <a href="${SITE.mapLink}" aria-label="Find us on the map" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i></a>
+              ${SITE.linkedin ? `<a href="${SITE.linkedin}" aria-label="VisCote' on LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>` : ""}
             </div>
           </div>
           <div class="col-lg-3 col-md-4">

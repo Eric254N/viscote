@@ -65,6 +65,7 @@ SCHEMA = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"VisCote' Engineering Solutions Limited",
    "slogan":"Engineering Reimagined","foundingDate":"2023-07","email":"viscoteengineering@gmail.com",
    "telephone":["+254705360851","+254707324537"],
+   "sameAs":["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
    "address":{"@type":"PostalAddress","streetAddress":"Vision Plaza, Mombasa Road","addressLocality":"Nairobi","addressCountry":"KE"},
    "areaServed":["Kenya","Uganda","Tanzania","Rwanda","Somalia","Ethiopia"],
    "url":"%s","logo":"%s/assets/img/logo-full.png"}

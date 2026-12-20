@@ -30,6 +30,7 @@ const SITE = {
   web3formsKey: "",
   // Optional WhatsApp number in international format without "+", e.g. "254705360851".
   whatsapp: "",
+  linkedin: "https://www.linkedin.com/company/viscote-engineering-solutions-limited/",
   // Map uses a place search, so it pins the real building. Replace with an exact "Share > Embed" link from Google Maps if you prefer.
   mapEmbed: "https://maps.google.com/maps?q=Vision%20Plaza%2C%20Mombasa%20Road%2C%20Nairobi&z=16&output=embed",
   mapLink: "https://www.google.com/maps/search/?api=1&query=Vision%20Plaza%2C%20Mombasa%20Road%2C%20Nairobi",
@@ -91,8 +92,7 @@ const SERVICES = [
     slug: "resin-flooring", title: "Resin & Cementitious Flooring", short: "Industrial Flooring Systems",
     icon: "bi-grid-3x3-gap",
     summary: "Heavy-duty epoxy, polyurethane, antistatic and screed floors for industry, labs and showrooms.",
-    image: local("spiro-hq.webp"), imageCaption: "Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi",
-    side: local("pharma-pu.webp"), sideCaption: "Hygienic polyurethane floor in a production corridor at Piston Pharma, Kampala",
+    image: local("service-resin-flooring.webp"), imageCaption: "Self-levelling resin being spread with a notched trowel over a prepared concrete floor",
     heading: "Cementitious & Resin Flooring Systems",
     intro: [
       "We install heavy-duty industrial flooring, self-levelling epoxies, antistatic coatings and specialised structural screeds, engineered for durability, sanitation and resistance to industrial traffic.",
@@ -118,7 +118,7 @@ const SERVICES = [
     slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection",
     icon: "bi-droplet-half",
     summary: "Membranes and coatings for bridge decks, basements, roof slabs and chemical tanks.",
-    image: local("bridge-deck.webp"), imageCaption: "VisCote' crew applying the waterproofing system to the Dongo Kundu bridge deck, Mombasa",
+    image: local("service-waterproofing.webp"), imageCaption: "Liquid waterproofing membrane being rolled over a reinforcing fibreglass mesh",
     heading: "Waterproofing Systems For Every Structure",
     intro: [
       "We provide comprehensive structural protection, from heavy civil bridge decks to deep sub-surface basements, roof slabs and chemical retaining tanks.",
@@ -144,7 +144,7 @@ const SERVICES = [
     slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes",
     icon: "bi-paint-bucket",
     summary: "Commercial, structural, protective and decorative finishes built for long-term exposure.",
-    image: local("turkana-court.webp"), imageCaption: "VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana",
+    image: local("service-paint-works.webp"), imageCaption: "Paint works: paint bucket and roller (illustration)",
     heading: "Premium Paint Works & Protective Coatings",
     intro: [
       "We apply high-grade commercial, structural, protective and aesthetic surface finishes using premium chemical formulations tailored for long-term environmental exposure.",
