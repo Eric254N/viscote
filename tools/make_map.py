@@ -105,7 +105,6 @@ PINS = [
     # label, lon, lat, country, label dx, dy, anchor, kind
     ("Nairobi · HQ", 36.800, -1.267, "Kenya", 12, 16, "start", "hq"),
     ("Nyeri", 36.950, -0.417, "Kenya", 10, -6, "start", "site"),
-    ("Tilisi", 36.642, -1.114, "Kenya", -10, -4, "end", "site"),
     ("Mombasa", 39.667, -4.050, "Kenya", 10, 5, "start", "site"),
     ("Kampala", 32.581, 0.314, "Uganda", -10, 14, "end", "site"),
 ]
@@ -140,7 +139,7 @@ for i, users in arc_users.items():
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
        'aria-labelledby="t d"><title id="t">Where VisCote\' works</title>'
        '<desc id="d">Map of East Africa. Kenya, Uganda, Tanzania, Rwanda, Somalia and Ethiopia are highlighted. '
-       'Pins mark the Nairobi head office and project sites in Nyeri, Tilisi, Mombasa and Kampala.</desc>',
+       'Pins mark the Nairobi head office and project sites in Nyeri, Mombasa and Kampala.</desc>',
        '<style>.land{fill:#1a2d52}.served{fill:#24418f}.kenya{fill:#3a5be0}.b{fill:none;stroke:#7d8fc4;stroke-width:.7;stroke-linejoin:round;opacity:.55}'
        '.c{font:600 12px "IBM Plex Mono",ui-monospace,Consolas,monospace;letter-spacing:.08em;fill:#fff}'
        '.p{font:500 11px "IBM Plex Mono",ui-monospace,Consolas,monospace;fill:#dfe5ff}'

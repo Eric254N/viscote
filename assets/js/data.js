@@ -110,7 +110,7 @@ const SERVICES = [
     ],
     layers: [["Topcoat / seal", "finish"], ["Self-levelling body coat", "load-bearing"], ["Primer", "bond"], ["Prepared concrete substrate", "ground · repaired · tested"]],
     steps: [["Surface preparation", "Grinding, crack repair and moisture assessment so the system bonds to the concrete."], ["Primer", "Seals the substrate and anchors the layers above it."], ["Body coat", "Self-levelling resin builds a seamless, load-bearing surface."], ["Topcoat", "The finish layer: gloss, anti-slip, antistatic or chemical-resistant, as the space requires."]],
-    projects: ["spiro-hq", "antistatic-lab", "pharma-pu", "skanem-tilisi"],
+    projects: ["spiro-hq", "antistatic-lab", "pharma-pu"],
   },
   {
     slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection",
@@ -187,8 +187,6 @@ const PROJECTS = [
     text: "Precision electrostatic-dissipative (ESD) epoxy flooring to protect highly sensitive research environments and laboratory infrastructure." },
   { id: "pharma-pu", sector: "industrial", demand: "International pharmaceutical hygiene standards", cat: "flooring", tag: "Resin Flooring", title: "Polyurethane Flooring – Piston Pharma", place: "Kampala, Uganda", image: local("pharma-pu.webp"),
     text: "A hygienic, chemical-resistant polyurethane floor built to meet rigorous international pharmaceutical production standards." },
-  { id: "skanem-tilisi", sector: "industrial", demand: "High-traffic logistics and precision manufacturing", cat: "flooring", tag: "Specialised Coating", title: "Self-Levelling Epoxy – Skanem Tilisi", place: "Tilisi, Kenya", image: unsplash("1586528116311-ad8dd3c8310d", 1000), stock: true,
-    text: "Seamless self-levelling epoxy coatings optimised for high-traffic logistics hubs and precision manufacturing spaces." },
   { id: "turkana-court", sector: "institutional", demand: "Outdoor court in Turkana's hot, dry climate", cat: "sports", tag: "Sports Court Coating", title: "Sports Court Coating – Missionary Community Of St. Paul The Apostle", place: "Turkana, Kenya", image: local("turkana-court.webp"),
     text: "Sports court surface coating and precise line marking for the Missionary Community of St. Paul the Apostle in Turkana." },
   { id: "spiro-hq", sector: "institutional", demand: "Showroom finish with structural rigidity", cat: "flooring", tag: "Resin Flooring", title: "Self-Levelling Epoxy – SPIRO Headquarters", place: "Mombasa Road, Nairobi", image: local("spiro-hq.webp"),
@@ -198,7 +196,7 @@ const PROJECTS = [
 /* System Finder: "what needs protecting?" → the matching service, using only the applications
    the company profile lists. project: an example from PROJECTS (optional). */
 const FINDER = [
-  { key: "warehouse", label: "Warehouse or factory floor", icon: "bi-box-seam", service: "resin-flooring", system: "Self-levelling epoxy or structural screed", project: "skanem-tilisi" },
+  { key: "warehouse", label: "Warehouse or factory floor", icon: "bi-box-seam", service: "resin-flooring", system: "Self-levelling epoxy or structural screed" },
   { key: "lab", label: "Laboratory or electronics area", icon: "bi-cpu", service: "resin-flooring", system: "Antistatic / ESD epoxy flooring", project: "antistatic-lab" },
   { key: "pharma", label: "Pharmaceutical or food production", icon: "bi-capsule", service: "resin-flooring", system: "Hygienic, chemical-resistant polyurethane flooring", project: "pharma-pu" },
   { key: "showroom", label: "Showroom or office floor", icon: "bi-shop", service: "resin-flooring", system: "Polished self-levelling epoxy", project: "spiro-hq" },
@@ -210,13 +208,12 @@ const FINDER = [
   { key: "walls", label: "Building walls, market or institution", icon: "bi-building", service: "paint-works", system: "Protective and decorative coating system" },
 ];
 
-/* Map pins: coordinates from Wikipedia (Nairobi, Mombasa, Nyeri, Kampala) and GeoNames (Limuru for Tilisi).
+/* Map pins: coordinates from Wikipedia (Nairobi, Mombasa, Nyeri, Kampala).
    tools/make_map.py checks the same points fall inside the right country. label: name always shown on the map. */
 const MAP_PINS = [
   { name: "Nairobi · Head office", note: "Vision Plaza, Mombasa Road", lat: -1.267, lon: 36.800, hq: true, label: true, dir: "right" },
   { name: "Mombasa", note: "Dongo Kundu bridge deck waterproofing", lat: -4.050, lon: 39.667, label: true, dir: "right" },
   { name: "Nyeri", note: "Antistatic epoxy, Dedan Kimathi University", lat: -0.417, lon: 36.950 },
-  { name: "Tilisi, Limuru", note: "Self-levelling epoxy, Skanem", lat: -1.114, lon: 36.642, dir: "left" },
   { name: "Kampala", note: "Polyurethane flooring, Piston Pharma", lat: 0.314, lon: 32.581, label: true, dir: "left" },
 ];
 

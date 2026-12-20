@@ -94,6 +94,6 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 3. When the domain is live, set `SITE_URL` in `tools/pages.py` to it, then rebuild and redeploy.
 
 ## Still needed from VisCote
-- Full-size originals of the project photos (several are only 260–380 px wide), and a real photo of the Skanem Tilisi job.
+- Full-size originals of the project photos (several are only 260–380 px wide).
 - Confirmed working hours, and which number (if any) is on WhatsApp.
 - Permission to list the partner names (Mapei, Sika, Crown Paints, etc.).

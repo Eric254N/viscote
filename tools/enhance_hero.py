@@ -1,8 +1,12 @@
-"""Enhance the small hero photo (387x516) for a full-width background.
+"""Stronger edit of the small hero photo (387x516).
 
-Steps: light JPEG-noise cleanup -> two 2x Lanczos enlargements, each followed by
-an unsharp mask -> local contrast ("clarity") -> auto levels -> gentle colour lift.
-Usage: python enhance_hero.py <source.jpg> <out_dir>
+1. edge-preserving smoothing (numpy bilateral-style) to remove JPEG blocks without blurring edges
+2. enlarge 2x three times (8x) with Lanczos, edge sharpening after each pass, then down to 4x:
+   supersampling makes edges crisper than a straight 4x enlarge
+3. multi-scale detail boost (fine, mid, large "clarity")
+4. levels, contrast, colour; mild dehaze
+5. very fine grain so the eye reads texture rather than blur
+Usage: python enhance_hero2.py <source.jpg> <out_dir>
 """
 import sys
 from pathlib import Path
@@ -13,41 +17,56 @@ src, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 im = Image.open(src).convert("RGB")
 
-# 1. noise / JPEG block cleanup: blend a median-filtered copy (keeps edges better than blur)
-med = im.filter(ImageFilter.MedianFilter(3))
-im = Image.blend(im, med, 0.45)
 
-# 2. enlarge 2x twice, sharpening after each step
-for radius, pct in ((1.2, 95), (1.6, 60)):
+def bilateral(img, radius=2, sigma_s=1.6, sigma_r=18.0):
+    a = np.asarray(img).astype(np.float32)
+    lum = a.mean(axis=2)
+    acc = np.zeros_like(a); wsum = np.zeros(lum.shape, np.float32)
+    pad = np.pad(a, ((radius, radius), (radius, radius), (0, 0)), mode="edge")
+    padl = np.pad(lum, radius, mode="edge")
+    h, w = lum.shape
+    for dy in range(-radius, radius + 1):
+        for dx in range(-radius, radius + 1):
+            sh = pad[radius + dy:radius + dy + h, radius + dx:radius + dx + w]
+            shl = padl[radius + dy:radius + dy + h, radius + dx:radius + dx + w]
+            wgt = np.exp(-(dx * dx + dy * dy) / (2 * sigma_s ** 2)) * np.exp(-((shl - lum) ** 2) / (2 * sigma_r ** 2))
+            acc += sh * wgt[..., None]; wsum += wgt
+    return Image.fromarray(np.clip(acc / wsum[..., None], 0, 255).astype(np.uint8))
+
+
+im = bilateral(im)
+
+for radius, pct in ((1.0, 120), (1.4, 90), (2.0, 70)):
     im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
-    im = im.filter(ImageFilter.UnsharpMask(radius=radius, percent=pct, threshold=2))
+    im = im.filter(ImageFilter.UnsharpMask(radius=radius, percent=pct, threshold=1))
+im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)  # 8x -> 4x supersampled
 
-# 3. clarity: large-radius, low-amount unsharp = local contrast
-im = im.filter(ImageFilter.UnsharpMask(radius=24, percent=35, threshold=0))
+im = im.filter(ImageFilter.UnsharpMask(radius=1.0, percent=70, threshold=2))   # fine
+im = im.filter(ImageFilter.UnsharpMask(radius=4, percent=45, threshold=1))     # mid
+im = im.filter(ImageFilter.UnsharpMask(radius=30, percent=40, threshold=0))    # clarity
 
-# 4. levels + colour
-im = ImageOps.autocontrast(im, cutoff=(0.6, 0.4))
-im = ImageEnhance.Contrast(im).enhance(1.06)
-im = ImageEnhance.Color(im).enhance(1.12)
+im = ImageOps.autocontrast(im, cutoff=(1.0, 0.5))
+im = ImageEnhance.Contrast(im).enhance(1.10)
+im = ImageEnhance.Color(im).enhance(1.18)
+im = ImageEnhance.Brightness(im).enhance(1.02)
 
-# 5. final fine sharpen at output size
-im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=40, threshold=3))
+a = np.asarray(im).astype(np.float32)
+rng = np.random.default_rng(7)
+grain = rng.normal(0, 3.2, a.shape[:2])[..., None]
+im = Image.fromarray(np.clip(a + grain, 0, 255).astype(np.uint8))
 
-im.save(out / "hero-floor-enhanced.webp", "WEBP", quality=88, method=6)
-im.save(out / "hero-floor-enhanced.jpg", "JPEG", quality=90)
+w, h = im.size
+im.save(out / "v2-tall.webp", "WEBP", quality=90, method=6)
+top = round(h * 0.30); wide = im.crop((0, top, w, top + round(w * 9 / 16)))
+wide.save(out / "v2-wide.webp", "WEBP", quality=90, method=6)
+wide.save(out / "v2-wide.jpg", "JPEG", quality=92)
 
-# before (plain 4x stretch, as a browser would show it) for comparison
-before = Image.open(src).convert("RGB")
-before.resize((before.width * 4, before.height * 4), Image.BILINEAR).save(out / "hero-floor-before.jpg", "JPEG", quality=90)
-
-# side-by-side crop detail for checking (centre area)
-def crop(p):
-    i = Image.open(p).convert("RGB"); w, h = i.size
-    return i.crop((int(w * .3), int(h * .35), int(w * .7), int(h * .65)))
-a, b = crop(out / "hero-floor-before.jpg"), crop(out / "hero-floor-enhanced.jpg")
-pair = Image.new("RGB", (a.width * 2 + 20, a.height), (255, 255, 255))
-pair.paste(a, (0, 0)); pair.paste(b, (a.width + 20, 0))
-pair.thumbnail((1400, 1400)); pair.save(out / "compare-detail.jpg", quality=85)
-
-for f in sorted(out.iterdir()):
-    print(f.name, Image.open(f).size, f.stat().st_size // 1024, "KB")
+# compare centre detail: previous edit (left) vs v2 (right)
+prev = Image.open(out / "hero-floor-enhanced-wide.jpg").convert("RGB")
+def crop(i):
+    W, H = i.size; return i.crop((int(W * .25), int(H * .1), int(W * .65), int(H * .6)))
+p, n = crop(prev), crop(wide)
+pair = Image.new("RGB", (p.width * 2 + 20, p.height), "white"); pair.paste(p, (0, 0)); pair.paste(n, (p.width + 20, 0))
+pair.thumbnail((1400, 1400)); pair.save(out / "compare-v2.jpg", quality=88)
+for f in ("v2-tall.webp", "v2-wide.webp"):
+    print(f, Image.open(out / f).size, (out / f).stat().st_size // 1024, "KB")

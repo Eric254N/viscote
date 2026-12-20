@@ -112,7 +112,7 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 
 ## 7. What is still needed from VisCote
 
-1. **Original, full-size project photos**, especially the bridge deck, Dedan Kimathi lab and Piston Pharma ones, plus any photo of the Skanem Tilisi job. That card currently uses a stock photo marked "Illustrative photo".
+1. **Original, full-size project photos**, especially the bridge deck, Dedan Kimathi lab and Piston Pharma ones. That card currently uses a stock photo marked "Illustrative photo".
 2. **Better director headshots**: the ones in the PDF are small and have a soft oval mask.
 3. **A Web3Forms key** (2 minutes, free) so forms send email directly instead of opening the visitor's email app.
 4. **Confirmation that Vision Plaza is still the office address** and that both numbers may be shown publicly. Also say if either number is on WhatsApp; a WhatsApp button is ready to switch on.
@@ -198,3 +198,4 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 - **Home hero:** the SPIRO case study is gone from the top. The hero is now a full-width background photo (blue epoxy factory floor) with a slow zoom in and out, and "Engineering Reimagined" written in front. A few supporting lines were added: services, applications and three trust points. The blue and red diagonal stripes stay on the right edge. The zoom stops on devices set to reduce motion. The supplied photo is small (387×516), so a full-size original would make it sharper.
 - **Projects:** Kasarani Stadium & Kamukunji was replaced by the sports court for the Missionary Community of St. Paul the Apostle, Turkana (coating and line marking). The court photo is also used on the About page and the Paint Works service page. Chwele Modern Market was removed along with its photo and map pin, and the map SVG was regenerated.
 - **Hero photo edited for clarity:** cleaned of JPEG noise, enlarged 4× in two passes with sharpening, with local contrast and colour lifted (`tools/enhance_hero.py`). A wide 16:9 version framed on the machines and yellow lines (`hero-floor.webp`) is used on tablets and computers; the full tall version (`hero-floor-tall.webp`) is used on phones. A full-size original would still be sharper.
+- **Second, stronger photo edit:** edge-preserving clean-up, 8× supersampled enlargement, multi-scale sharpening, clarity, colour and fine grain. The zoom is now 5% (it was 14%, which magnified the softness) and the tint over the photo is lighter. **Skanem Tilisi removed:** the project card (it used a stock photo), its map pin and its System Finder example.
