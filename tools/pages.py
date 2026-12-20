@@ -88,7 +88,7 @@ PAGES = {
     <section class="section" id="services" data-bar="services">
       <div class="container-xl">
         <div class="split-head" data-aos="fade-up">
-          <div><span class="eyebrow">What we do</span><h2>Three specialist domains</h2></div>
+          <div><span class="eyebrow">What we do</span><h2>Four specialist domains</h2></div>
           <p>Highly advanced technical applications in construction chemicals, delivered to international best practice.</p>
         </div>
         <div class="row g-5 justify-content-center" data-render="services"></div>
@@ -236,7 +236,7 @@ PAGES = {
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Services</span></nav>
         <p class="eyebrow">What We Do</p>
         <h1>Specialist Construction Chemical Applications</h1>
-        <p class="lead-text">We provide highly advanced technical applications across three core domains, for industry, institutions and public infrastructure.</p>
+        <p class="lead-text">We provide highly advanced technical applications across four core domains, for industry, institutions and public infrastructure.</p>
       </div>
     </section>
 
@@ -277,13 +277,13 @@ PAGES = {
 """),
 
 "projects": ("projects", f"Featured Projects | {NAME}",
-  "Bridge deck waterproofing, antistatic and polyurethane flooring, stadium works and protective paint works delivered by VisCote' across East Africa.",
+  "Bridge deck waterproofing, antistatic and polyurethane flooring, sports court coating and protective paint works delivered by VisCote' across East Africa.",
   """
     <section class="page-head">
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Projects</span></nav>
         <p class="eyebrow">Featured Projects</p>
-        <h1>Proven On Bridges, Stadiums, Labs & Factories</h1>
+        <h1>Proven On Bridges, Labs, Factories & Courts</h1>
         <p class="lead-text">A selection of flooring, waterproofing and coating projects delivered for public, institutional and private clients.</p>
       </div>
     </section>

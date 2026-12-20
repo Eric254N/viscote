@@ -14,7 +14,7 @@ const SITE = {
   shortLegal: "VisCote' Engineering Solutions Ltd",
   slogan: "Engineering Reimagined",
   founded: "July 2023",
-  tagline: "Specialist resin flooring, waterproofing and protective coatings across East Africa.",
+  tagline: "Specialist resin flooring, industrial concrete floors and screeds, waterproofing and protective coatings across East Africa.",
   phones: [
     { label: "+254 707 324 537", href: "+254707324537" },
     { label: "+254 705 360 851", href: "+254705360851" },
@@ -40,7 +40,7 @@ const SITE = {
 const BAR_MESSAGES = {
   default: "Engineering Reimagined",
   services: "Flooring, waterproofing & protective coatings",
-  projects: "Trusted on bridges, stadiums, labs & factories",
+  projects: "Trusted on bridges, labs, factories & courts",
   band: "Built to withstand time and environment",
   team: "Led by a registered civil engineer",
 };
@@ -56,7 +56,7 @@ const HOME = {
     ["6", "East African countries"],
     ["July 2023", "Founded in Nairobi"],
     ["EBK", "Registered civil engineer as Managing Director"], // EBK registration confirmed current by the client, 19 Dec 2026
-    ["3", "Specialist domains: flooring, waterproofing, coatings"],
+    ["4", "Specialist domains: resin floors, concrete & screeds, waterproofing, coatings"],
   ],
   // Hero background: Unsplash photo by Tommy Bond (unsplash.com/photos/SlpgFJWArNE, Unsplash License: free commercial use),
   // colour-graded to the brand blue with tools/grade_hero_stock.py. Wide for tablets/computers, tall for phones.
@@ -89,7 +89,7 @@ const HOME = {
 
 const SERVICES = [
   {
-    slug: "resin-flooring", title: "Resin & Cementitious Flooring", short: "Industrial Flooring Systems",
+    slug: "resin-flooring", title: "Resin & Cementitious Flooring", short: "Industrial Flooring Systems", band: "Resin Flooring", anatomyTitle: "resin floor",
     icon: "bi-grid-3x3-gap",
     summary: "Heavy-duty epoxy, polyurethane, antistatic and screed floors for industry, labs and showrooms.",
     image: local("service-resin-flooring.webp"), imageCaption: "Self-levelling resin being spread with a notched trowel over a prepared concrete floor",
@@ -115,7 +115,32 @@ const SERVICES = [
     projects: ["spiro-hq", "antistatic-lab", "pharma-pu"],
   },
   {
-    slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection",
+    slug: "concrete-flooring", title: "Industrial Concrete Flooring & Special Screeds", short: "Concrete & Screed Systems", band: "Concrete & Screeds", anatomyTitle: "concrete floor",
+    icon: "bi-bricks",
+    summary: "Power-floated industrial concrete floors and special screeds: a flat, dense, durable base for heavy traffic and for resin finishes.",
+    image: local("service-concrete-flooring.webp"), imageCaption: "Ride-on power trowel finishing an industrial concrete floor",
+    heading: "Industrial Concrete Flooring & Special Screeds",
+    intro: [
+      "We place and finish industrial concrete floors and lay special screeds for warehouses, factories, logistics hubs and commercial buildings.",
+      "A flat, well-finished slab or screed carries heavy loads and forklift traffic, and gives resin and coating systems a sound base to bond to.",
+    ],
+    subTitle: "A Flat, Strong Base For Heavy Use",
+    subText: "Every floor starts with a well-prepared base, careful levelling and proper curing. We match the concrete or screed to the loads, traffic and finish the space needs.",
+    quote: "A good floor starts below the surface: the slab or screed is the base every finish depends on.",
+    benefitsTitle: "Concrete & Screed Work We Do",
+    benefitsIntro: "Floors and substrates for industrial and commercial spaces:",
+    benefits: [
+      ["Power-floated concrete floors", "dense, flat finishes for warehouses, factories and logistics hubs."],
+      ["Levelling screeds", "bring uneven slabs to the right level before finishes go down."],
+      ["Special screeds", "cementitious and polymer-modified screeds for demanding substrates."],
+      ["Substrates for resin systems", "sound, flat bases ready for epoxy and polyurethane flooring."],
+    ],
+    layers: [["Cured, finished surface", "power-floated · sealed"], ["Concrete slab or screed", "placed · levelled"], ["Bond or separation layer", "as specified"], ["Prepared base", "compacted · cleaned"]],
+    steps: [["Base preparation", "Check, clean and prepare the base or existing slab so the new floor sits right."], ["Placing & levelling", "Concrete or screed is placed and brought to the required level."], ["Power floating", "Ride-on and walk-behind trowels close and densify the surface."], ["Curing & protection", "Controlled curing so the floor gains strength without cracking or dusting."]],
+    projects: [],
+  },
+  {
+    slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection", band: "Waterproofing", anatomyTitle: "waterproofing system",
     icon: "bi-droplet-half",
     summary: "Membranes and coatings for bridge decks, basements, roof slabs and chemical tanks.",
     image: local("service-waterproofing.webp"), imageCaption: "Liquid waterproofing membrane being rolled over a reinforcing fibreglass mesh",
@@ -141,7 +166,7 @@ const SERVICES = [
     projects: ["dongo-kundu"],
   },
   {
-    slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes",
+    slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes", band: "Paint Works", anatomyTitle: "coating system",
     icon: "bi-paint-bucket",
     summary: "Commercial, structural, protective and decorative finishes built for long-term exposure.",
     image: local("service-paint-works.webp"), imageCaption: "Paint works: paint bucket and roller (illustration)",
@@ -172,7 +197,7 @@ const SERVICES = [
 const PROJECT_FILTERS = [
   { key: "flooring", label: "Resin Flooring" },
   { key: "waterproofing", label: "Waterproofing" },
-  { key: "sports", label: "Sports Flooring" },
+  { key: "sports", label: "Sports Courts" },
   { key: "paint", label: "Paint Works" },
 ];
 
@@ -183,9 +208,9 @@ const PROJECT_SECTORS = [
 ];
 
 const PROJECTS = [
-  { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and cyclical stress", cat: "waterproofing", tag: "Waterproofing Systems", title: "Dongo Kundu Bridge Deck Waterproofing", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
+  { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and cyclical stress", cat: "waterproofing", tag: "Waterproofing Systems", title: "Bridge Deck Waterproofing – Dongo Kundu Bridge", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
     text: "High-performance waterproofing systems that guard vital civil marine infrastructure against extreme coastal salinity and cyclical stress." },
-  { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research laboratories", cat: "flooring", tag: "Industrial Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),
+  { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research laboratories", cat: "flooring", tag: "Resin Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),
     text: "Precision electrostatic-dissipative (ESD) epoxy flooring to protect highly sensitive research environments and laboratory infrastructure." },
   { id: "pharma-pu", sector: "industrial", demand: "International pharmaceutical hygiene standards", cat: "flooring", tag: "Resin Flooring", title: "Polyurethane Flooring – Piston Pharma", place: "Kampala, Uganda", image: local("pharma-pu.webp"),
     text: "A hygienic, chemical-resistant polyurethane floor built to meet rigorous international pharmaceutical production standards." },

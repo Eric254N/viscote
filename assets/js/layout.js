@@ -130,7 +130,7 @@
 
   /* ---------- Cards ---------- */
   const serviceCard = (s, i) => `
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${(i % 3) * 100}">
+    <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="${(i % 4) * 100}">
       <article class="service-card">
         <a href="service.html?s=${s.slug}" class="card-img" tabindex="-1" aria-hidden="true"><img src="${s.image}" alt="" loading="lazy"></a>
         <p class="eyebrow">${s.short}</p>
@@ -177,7 +177,7 @@
     <section class="cta-band" data-bar="band">
       <div class="container-xl text-center" data-aos="fade-up">
         <p class="eyebrow light">${SITE.slogan}</p>
-        <h2>${SERVICES.map((s) => s.title.replace("Systems", "").replace("Premium ", "").replace("& Cementitious ", "").trim()).join(" · ")}</h2>
+        <h2>${SERVICES.map((s) => s.band || s.title).join(" · ")}</h2>
         <a href="contact.html" class="btn-white">Get in Touch With Us <i class="bi bi-arrow-right"></i></a>
         <div class="cta-links">
           <a href="mailto:${SITE.email}"><i class="bi bi-send-fill"></i> ${SITE.email}</a>
@@ -266,7 +266,7 @@
         <h2 class="mono"><i class="bi bi-layers"></i> Systems we apply</h2>
         <ul>${SERVICES.map((s) => `<li><a href="service.html?s=${s.slug}">${s.title}</a><span>${s.short}</span></li>`).join("")}
           <li><a href="service.html?s=resin-flooring">Antistatic / ESD flooring</a><span>Laboratories & sensitive equipment</span></li>
-          <li><a href="service.html?s=resin-flooring">Sports flooring</a><span>Courts & public venues</span></li>
+          <li><a href="service.html?s=paint-works">Sports court coating</a><span>Courts & line marking</span></li>
         </ul>
         <div class="cap-cta"><p>Need a system specified for your floor, roof or structure?</p><a href="contact.html" class="btn-brand w-100"><i class="bi bi-clipboard-check"></i> Request a site survey</a></div>
       </div>`),
@@ -294,7 +294,7 @@
     },
     "project-filters": (el) => {
       el.innerHTML = `<button type="button" class="active" data-filter="*" aria-pressed="true">All Projects</button>` +
-        PROJECT_FILTERS.map((f) => `<button type="button" data-filter="${f.key}" aria-pressed="false">${f.label}</button>`).join("");
+        PROJECT_FILTERS.filter((f) => PROJECTS.some((p) => p.cat === f.key)).map((f) => `<button type="button" data-filter="${f.key}" aria-pressed="false">${f.label}</button>`).join("");
     },
     "band": (el) => {
       const b = HOME.band;
@@ -372,7 +372,7 @@
       </section>
       <section class="section pt-0 anatomy-wrap">
         <div class="container-xl">
-          <div class="split-head" data-aos="fade-up"><div><span class="eyebrow">How we build it</span><h2>Anatomy of a ${s.layers === SERVICES[2].layers ? "coating system" : s.slug === "waterproofing" ? "waterproofing system" : "resin floor"}</h2></div><p>“${s.quote}”</p></div>
+          <div class="split-head" data-aos="fade-up"><div><span class="eyebrow">How we build it</span><h2>Anatomy of a ${s.anatomyTitle || "system"}</h2></div><p>“${s.quote}”</p></div>
           <div data-aos="fade-up">${anatomy(s)}</div>
         </div>
       </section>
