@@ -68,9 +68,9 @@ const HOME = {
   //  4 Paint works (roller): unsplash.com/photos/Cl-OpYWFFm0 (Unsplash License)
   heroSlides: [
     { label: "Resin flooring", wide: local("hero-hall.webp"), tall: local("hero-hall-tall.webp"), pos: "center 60%", tallPos: "center 70%" },
-    { label: "Waterproofing", wide: local("hero-waterproofing.webp"), tall: local("hero-waterproofing-tall.webp"), pos: "70% center", tallPos: "center center" },
-    { label: "Concrete flooring", wide: local("hero-concrete.webp"), tall: local("hero-concrete-tall.webp"), pos: "center 55%", tallPos: "center center" },
-    { label: "Paint works", wide: local("hero-paint.webp"), tall: local("hero-paint-tall.webp"), pos: "70% center", tallPos: "center center" },
+    { label: "Waterproofing", wide: local("hero-waterproofing-v2.webp"), tall: local("hero-waterproofing-v2-tall.webp"), pos: "70% center", tallPos: "center center" },
+    { label: "Concrete flooring", wide: local("hero-concrete-v2.webp"), tall: local("hero-concrete-v2-tall.webp"), pos: "center 55%", tallPos: "center center" },
+    { label: "Paint works", wide: local("hero-paint-v2.webp"), tall: local("hero-paint-v2-tall.webp"), pos: "70% center", tallPos: "center center" },
   ],
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
