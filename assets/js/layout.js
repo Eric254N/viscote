@@ -189,7 +189,6 @@
      Stays on the first image when the visitor prefers reduced motion; pauses while the tab is hidden. */
   const startHeroSlides = (root) => {
     const slides = [...root.querySelectorAll(".hero-slide")];
-    const bars = [...root.querySelectorAll(".hp-item")];
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (slides.length < 2 || still) return;
     slides.slice(1).forEach((sl) => { const im = new Image(); im.src = getComputedStyle(sl).getPropertyValue("--img").replace(/^url\(['"]?|['"]?\)$/g, ""); });
@@ -198,10 +197,8 @@
       const prev = slides[i];
       prev.classList.remove("is-active"); prev.classList.add("was-active");
       setTimeout(() => prev.classList.remove("was-active"), 1600);
-      bars[i] && bars[i].classList.remove("is-active");
       i = n % slides.length;
       slides[i].classList.remove("was-active"); void slides[i].offsetWidth; slides[i].classList.add("is-active");
-      bars[i] && (void bars[i].offsetWidth, bars[i].classList.add("is-active"));
     };
     let timer = setInterval(() => show(i + 1), 5000);
     document.addEventListener("visibilitychange", () => {
@@ -232,7 +229,7 @@
             </div>
           </div>
         </div>
-        ${slides.length > 1 ? `<div class="container-xl hero-progress" aria-hidden="true">${slides.map((sl, i) => `<span class="hp-item${i ? "" : " is-active"}"><i></i><b class="mono">${sl.label}</b></span>`).join("")}</div>` : ""}`;
+        `;
       startHeroSlides(el);
     },
     "finder": (el) => {

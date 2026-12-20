@@ -62,14 +62,15 @@ const HOME = {
   // colour-graded to the brand blue with tools/grade_hero_stock.py. Wide for tablets/computers, tall for phones.
   heroImage: local("hero-hall.webp"),
   heroImageTall: local("hero-hall-tall.webp"),
-  // Hero slideshow (switches every 5 s). All photos: Unsplash License, free for commercial use.
-  //  2 Waterproofing: unsplash.com/photos/ce2r9sPR_9E · 3 Concrete flooring: unsplash.com/photos/Sh5uyOA-yRM
-  //  4 Paint works: unsplash.com/photos/h2tPZnGUpo4 · Cut to 16:9 (and 3:4 for phones) from the originals.
+  // Hero slideshow (switches every 5 s); free-licence photos, cut to 16:9 (and 3:4 for phones):
+  //  2 Cementitious waterproofing (brush-applied): pexels.com/photo/26795776 (Pexels License), mirrored and blue-toned
+  //  3 Industrial concrete flooring: unsplash.com/photos/NADTQRbS0s4 (Unsplash License)
+  //  4 Paint works (roller): unsplash.com/photos/Cl-OpYWFFm0 (Unsplash License)
   heroSlides: [
     { label: "Resin flooring", wide: local("hero-hall.webp"), tall: local("hero-hall-tall.webp"), pos: "center 60%", tallPos: "center 70%" },
-    { label: "Waterproofing", wide: local("hero-waterproofing.webp"), tall: local("hero-waterproofing-tall.webp"), pos: "center 45%", tallPos: "62% center" },
-    { label: "Concrete flooring", wide: local("hero-concrete.webp"), tall: local("hero-concrete-tall.webp"), pos: "center center", tallPos: "center center" },
-    { label: "Paint works", wide: local("hero-paint.webp"), tall: local("hero-paint-tall.webp"), pos: "center 40%", tallPos: "60% center" },
+    { label: "Waterproofing", wide: local("hero-waterproofing.webp"), tall: local("hero-waterproofing-tall.webp"), pos: "70% center", tallPos: "center center" },
+    { label: "Concrete flooring", wide: local("hero-concrete.webp"), tall: local("hero-concrete-tall.webp"), pos: "center 55%", tallPos: "center center" },
+    { label: "Paint works", wide: local("hero-paint.webp"), tall: local("hero-paint-tall.webp"), pos: "70% center", tallPos: "center center" },
   ],
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
