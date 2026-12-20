@@ -64,7 +64,7 @@ TAIL = """
 SCHEMA = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"VisCote' Engineering Solutions Limited",
    "slogan":"Engineering Reimagined","foundingDate":"2023-07","email":"viscoteengineering@gmail.com",
-   "telephone":["+254705360851","+254707324537"],
+   "telephone":["+254707324537","+254705360851"],
    "sameAs":["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
    "address":{"@type":"PostalAddress","streetAddress":"Vision Plaza, Mombasa Road","addressLocality":"Nairobi","addressCountry":"KE"},
    "areaServed":["Kenya","Uganda","Tanzania","Rwanda","Somalia","Ethiopia"],
@@ -304,7 +304,7 @@ PAGES = {
 """),
 
 "contact": ("contact", f"Contact Us | {NAME}",
-  "Call +254 705 360 851 or +254 707 324 537, email viscoteengineering@gmail.com, or visit us at Vision Plaza, Mombasa Road, Nairobi.",
+  "Call +254 707 324 537 or +254 705 360 851, email viscoteengineering@gmail.com, or visit us at Vision Plaza, Mombasa Road, Nairobi.",
   """
     <section class="section">
       <div class="container-xl">

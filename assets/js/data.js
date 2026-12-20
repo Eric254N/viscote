@@ -16,8 +16,8 @@ const SITE = {
   founded: "July 2023",
   tagline: "Specialist resin flooring, waterproofing and protective coatings across East Africa.",
   phones: [
-    { label: "+254 705 360 851", href: "+254705360851" },
     { label: "+254 707 324 537", href: "+254707324537" },
+    { label: "+254 705 360 851", href: "+254705360851" },
   ],
   email: "viscoteengineering@gmail.com",
   office: ["Vision Plaza, Mombasa Road", "South B, Nairobi, Kenya"],
