@@ -19,7 +19,7 @@ const SITE = {
     { label: "+254 707 324 537", href: "+254707324537" },
     { label: "+254 705 360 851", href: "+254705360851" },
   ],
-  email: "viscoteengineering@gmail.com",
+  email: "info@viscoteengineering.co.ke",
   office: ["Vision Plaza, Mombasa Road", "South B, Nairobi, Kenya"],
   postal: "P.O. Box 52683 – 00100, Nairobi",
   hours: "", // e.g. "Mon – Fri: 8:00am – 5:00pm". Left empty until VisCote confirms; the Contact page hides it when empty.
@@ -39,23 +39,22 @@ const SITE = {
 /* Messages the floating info bar shows while each section is on screen (data-bar="key") */
 const BAR_MESSAGES = {
   default: "Engineering Reimagined",
-  services: "Flooring, waterproofing & protective coatings",
+  services: "Resin floors, concrete & screeds, waterproofing & coatings",
   projects: "Trusted on bridges, labs, factories & courts",
   band: "Built to withstand time and environment",
-  team: "Led by a registered civil engineer",
+  team: "The people behind VisCote'",
 };
 
 const HOME = {
   hero: {
     kicker: "VisCote' Engineering Solutions",
     title: "Engineering Reimagined",
-    lead: "Resin Flooring, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
+    lead: "Resin Flooring, Industrial Concrete Flooring & Special Screeds, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
     sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
   },
   proof: [
     ["6", "East African countries"],
     ["July 2023", "Founded in Nairobi"],
-    ["EBK", "Registered civil engineer as Managing Director"], // EBK registration confirmed current by the client, 19 Dec 2026
     ["4", "Specialist domains: resin floors, concrete & screeds, waterproofing, coatings"],
   ],
   // Hero background: Unsplash photo by Tommy Bond (unsplash.com/photos/SlpgFJWArNE, Unsplash License: free commercial use),
@@ -73,7 +72,7 @@ const HOME = {
     { label: "Paint works", wide: local("hero-paint-v2.webp"), tall: local("hero-paint-v2-tall.webp"), pos: "70% center", tallPos: "center center" },
   ],
   eyebrow: "Engineering Reimagined",
-  heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
+  heroTitle: "Resin Flooring, Concrete Floors & Screeds, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
   introTitle: "Welcome To VisCote' Engineering Solutions",
   introText: "Founded in July 2023, VisCote' pushes the limits of engineering in the construction chemical industry. We follow international best practice, use robust field application techniques and keep investing in research and innovation, so every floor, membrane and coating we apply is built to last.",

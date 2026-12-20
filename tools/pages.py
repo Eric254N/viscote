@@ -63,7 +63,7 @@ TAIL = """
 
 SCHEMA = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"VisCote' Engineering Solutions Limited",
-   "slogan":"Engineering Reimagined","foundingDate":"2023-07","email":"viscoteengineering@gmail.com",
+   "slogan":"Engineering Reimagined","foundingDate":"2023-07","email":"info@viscoteengineering.co.ke",
    "telephone":["+254707324537","+254705360851"],
    "sameAs":["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
    "address":{"@type":"PostalAddress","streetAddress":"Vision Plaza, Mombasa Road","addressLocality":"Nairobi","addressCountry":"KE"},
@@ -76,8 +76,8 @@ FILTERS = """
           <div class="filter-bar" data-target="#project-grid" data-render="project-filters" role="group" aria-label="Filter projects"></div>"""
 
 PAGES = {
-"index": ("home", f"{NAME} | Resin Flooring, Waterproofing & Paint Works in Kenya",
-  "VisCote' Engineering Solutions delivers resin & cementitious flooring, waterproofing systems and premium paint works across Kenya and East Africa.",
+"index": ("home", f"{NAME} | Resin Flooring, Concrete Floors, Waterproofing & Paint Works in Kenya",
+  "VisCote' Engineering Solutions delivers resin flooring, industrial concrete flooring and special screeds, waterproofing systems and premium paint works across Kenya and East Africa.",
   """
     <section data-render="hero" aria-label="Introduction"></section>
 
@@ -171,7 +171,7 @@ PAGES = {
               <p>To redefine expectations in the construction chemical field by delivering flawless specialised applications, building enduring stakeholder trust, and engineering resilient solutions that withstand the test of time and environment.</p>
             </div>
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame tall"><img src="assets/img/turkana-court.webp" alt="VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana"></div><figcaption class="photo-cap">VisCote' crew line-marking a coated sports court for the Missionary Community of St. Paul the Apostle, Turkana</figcaption></figure></div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame tall"><img src="assets/img/about-precision.webp" alt="Engineers in hard hats measuring and checking a concrete block wall on site"></div><figcaption class="photo-cap">Precision on site: engineers measuring and checking a concrete wall (illustrative photo)</figcaption></figure></div>
         </div>
       </div>
     </section>
@@ -229,7 +229,7 @@ PAGES = {
 """),
 
 "services": ("services", f"Our Services | {NAME}",
-  "Resin and cementitious flooring, waterproofing systems and premium paint works for industrial, commercial and infrastructure projects.",
+  "Resin flooring, industrial concrete flooring and special screeds, waterproofing systems and premium paint works for industrial, commercial and infrastructure projects.",
   """
     <section class="page-head">
       <div class="container-xl" data-aos="fade-up">
@@ -271,7 +271,7 @@ PAGES = {
 """),
 
 "service": ("services", f"Service | {NAME}",
-  "Specialist flooring, waterproofing and paint works by VisCote' Engineering Solutions.",
+  "Specialist resin flooring, concrete floors and screeds, waterproofing and paint works by VisCote' Engineering Solutions.",
   """
     <div data-render="service-detail"></div>
 """),
@@ -304,7 +304,7 @@ PAGES = {
 """),
 
 "contact": ("contact", f"Contact Us | {NAME}",
-  "Call +254 707 324 537 or +254 705 360 851, email viscoteengineering@gmail.com, or visit us at Vision Plaza, Mombasa Road, Nairobi.",
+  "Call +254 707 324 537 or +254 705 360 851, email info@viscoteengineering.co.ke, or visit us at Vision Plaza, Mombasa Road, Nairobi.",
   """
     <section class="section">
       <div class="container-xl">
