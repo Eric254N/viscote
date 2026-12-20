@@ -8,7 +8,7 @@ from pathlib import Path
 import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = "https://viscote-engineering.pages.dev"  # update after the first deploy / when a custom domain is added
+SITE_URL = "https://viscoteengineering.co.ke"  # update after the first deploy / when a custom domain is added
 NAME = "VisCote' Engineering Solutions"
 
 # Version tag for CSS/JS links. Assets are cached for a week (vercel.json), so the tag
