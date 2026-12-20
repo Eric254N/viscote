@@ -192,6 +192,7 @@
       const h = HOME.hero;
       el.className = "photo-hero";
       el.style.setProperty("--hero-img", `url("${new URL(HOME.heroImage, location.href).href}")`);
+      el.style.setProperty("--hero-img-tall", `url("${new URL(HOME.heroImageTall || HOME.heroImage, location.href).href}")`);
       el.innerHTML = `
         <div class="photo-hero-bg" aria-hidden="true"></div>
         <div class="container-xl photo-hero-inner">
