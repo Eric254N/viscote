@@ -78,7 +78,7 @@ PAGES = {
 "index": ("home", f"{NAME} | Resin Flooring, Waterproofing & Paint Works in Kenya",
   "VisCote' Engineering Solutions delivers resin & cementitious flooring, waterproofing systems and premium paint works across Kenya and East Africa.",
   """
-    <section data-render="hero" aria-label="Featured case study"></section>
+    <section data-render="hero" aria-label="Introduction"></section>
 
     <section class="proof" aria-label="Key facts" data-render="proof"></section>
 
@@ -170,7 +170,7 @@ PAGES = {
               <p>To redefine expectations in the construction chemical field by delivering flawless specialised applications, building enduring stakeholder trust, and engineering resilient solutions that withstand the test of time and environment.</p>
             </div>
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><div class="media-frame tall"><img src="assets/img/stadium.webp" alt="VisCote' crew applying a protective system at Kasarani Stadium"></div></div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><div class="media-frame tall"><img src="assets/img/turkana-court.webp" alt="VisCote' crew line-marking a coated sports court in Turkana"></div></div>
         </div>
       </div>
     </section>

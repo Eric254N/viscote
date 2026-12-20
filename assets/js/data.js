@@ -45,12 +45,12 @@ const BAR_MESSAGES = {
 };
 
 const HOME = {
-  caseStudy: {
-    project: "spiro-hq",
-    kicker: ["Case study", "Resin flooring"],
-    title: "SPIRO Headquarters showroom floor",
-    lead: "A polished, heavy-duty self-levelling epoxy floor that combines a brilliant finish with structural rigidity.",
-    spec: [["Location", "Mombasa Road, Nairobi"], ["System", "Self-levelling epoxy"], ["Use", "Corporate showroom"]],
+  hero: {
+    kicker: "VisCote' Engineering Solutions",
+    title: "Engineering Reimagined",
+    lead: "Resin Flooring, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
+    sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
+    trust: ["Led by an EBK-registered engineer", "Active in 6 East African countries", "Founded in Nairobi, 2023"],
   },
   proof: [
     ["6", "East African countries"],
@@ -58,7 +58,7 @@ const HOME = {
     ["EBK", "Registered civil engineer as Managing Director"], // EBK registration confirmed current by the client, 19 Dec 2026
     ["3", "Specialist domains: flooring, waterproofing, coatings"],
   ],
-  heroImage: local("spiro-hq.webp"),
+  heroImage: local("hero-floor.webp"),
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
@@ -135,13 +135,13 @@ const SERVICES = [
     ],
     layers: [["Protection layer / topcoat", "wear & UV"], ["Waterproofing membrane", "watertight barrier"], ["Primer", "bond"], ["Prepared structure", "deck · slab · wall · tank"]],
     steps: [["Inspection & preparation", "Survey the structure, repair defects and clean the surface for full adhesion."], ["Primer", "Prepares the substrate so the membrane bonds without gaps."], ["Membrane", "A continuous waterproofing layer selected for the exposure: salinity, ground water or chemicals."], ["Protection", "A wearing or protective coat that shields the membrane in service."]],
-    projects: ["dongo-kundu", "kasarani"],
+    projects: ["dongo-kundu"],
   },
   {
     slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes",
     icon: "bi-paint-bucket",
     summary: "Commercial, structural, protective and decorative finishes built for long-term exposure.",
-    image: local("chwele-market.webp"), wide: unsplash("1517581177682-a085bb7ffb15", 1800), side: local("chwele-market.webp"),
+    image: local("turkana-court.webp"), wide: unsplash("1517581177682-a085bb7ffb15", 1800), side: local("turkana-court.webp"),
     heading: "Premium Paint Works & Protective Coatings",
     intro: [
       "We apply high-grade commercial, structural, protective and aesthetic surface finishes using premium chemical formulations tailored for long-term environmental exposure.",
@@ -149,7 +149,7 @@ const SERVICES = [
     ],
     subTitle: "Finishes That Protect & Impress",
     subText: "The right coating extends the life of a structure and lowers maintenance costs. We specify and apply systems from leading manufacturers to suit each surface and environment.",
-    quote: "At Chwele Modern Market, we delivered comprehensive structural coatings for a new public market complex.",
+    quote: "For the Missionary Community of St. Paul the Apostle in Turkana, we coated and line-marked an outdoor sports court.",
     benefitsTitle: "Paint & Coating Services",
     benefitsIntro: "Surface protection and finishes for every type of project:",
     benefits: [
@@ -157,11 +157,12 @@ const SERVICES = [
       ["Structural coatings", "protective coatings for concrete and steel elements."],
       ["Protective systems", "coatings that resist weather, abrasion and chemicals."],
       ["Aesthetic finishes", "decorative paints that lift the look of any space."],
+      ["Sports courts", "court surface coatings and line marking."],
       ["Public projects", "markets, institutions and community facilities."],
     ],
     layers: [["Finish coats", "colour & protection"], ["Undercoat", "build & opacity"], ["Primer / sealer", "adhesion"], ["Prepared surface", "cleaned · repaired"]],
     steps: [["Surface preparation", "Cleaning, repairs and making good so the coating system adheres properly."], ["Primer / sealer", "Stabilises the surface and improves adhesion."], ["Undercoat", "Builds film thickness and evens out the surface."], ["Finish coats", "Premium formulations for long-term environmental exposure."]],
-    projects: ["chwele-market"],
+    projects: ["turkana-court"],
   },
 ];
 
@@ -187,10 +188,8 @@ const PROJECTS = [
     text: "A hygienic, chemical-resistant polyurethane floor built to meet rigorous international pharmaceutical production standards." },
   { id: "skanem-tilisi", sector: "industrial", demand: "High-traffic logistics and precision manufacturing", cat: "flooring", tag: "Specialised Coating", title: "Self-Levelling Epoxy – Skanem Tilisi", place: "Tilisi, Kenya", image: unsplash("1586528116311-ad8dd3c8310d", 1000), stock: true,
     text: "Seamless self-levelling epoxy coatings optimised for high-traffic logistics hubs and precision manufacturing spaces." },
-  { id: "kasarani", sector: "infrastructure", demand: "High-profile national athletic venue", cat: "sports", tag: "Sports Flooring & Waterproofing", title: "Kasarani Stadium & Kamukunji Community Centre", place: "Nairobi, Kenya", image: local("stadium.webp"), gallery: [local("sports-court.webp")],
-    text: "Sports flooring and stadium-grade protective systems for high-profile public community areas and national athletic infrastructure." },
-  { id: "chwele-market", sector: "infrastructure", demand: "New public market complex", cat: "paint", tag: "Paint Works", title: "Chwele Modern Market Protective Paint Works", place: "Bungoma County, Kenya", image: local("chwele-market.webp"),
-    text: "Comprehensive structural surface coatings and paint works for a newly established local authority market complex." },
+  { id: "turkana-court", sector: "institutional", demand: "Outdoor court in Turkana's hot, dry climate", cat: "sports", tag: "Sports Court Coating", title: "Sports Court Coating – Missionary Community Of St. Paul The Apostle", place: "Turkana, Kenya", image: local("turkana-court.webp"),
+    text: "Sports court surface coating and precise line marking for the Missionary Community of St. Paul the Apostle in Turkana." },
   { id: "spiro-hq", sector: "institutional", demand: "Showroom finish with structural rigidity", cat: "flooring", tag: "Resin Flooring", title: "Self-Levelling Epoxy – SPIRO Headquarters", place: "Mombasa Road, Nairobi", image: local("spiro-hq.webp"),
     text: "A polished, heavy-duty showroom floor that combines a brilliant finish with structural rigidity." },
 ];
@@ -202,22 +201,21 @@ const FINDER = [
   { key: "lab", label: "Laboratory or electronics area", icon: "bi-cpu", service: "resin-flooring", system: "Antistatic / ESD epoxy flooring", project: "antistatic-lab" },
   { key: "pharma", label: "Pharmaceutical or food production", icon: "bi-capsule", service: "resin-flooring", system: "Hygienic, chemical-resistant polyurethane flooring", project: "pharma-pu" },
   { key: "showroom", label: "Showroom or office floor", icon: "bi-shop", service: "resin-flooring", system: "Polished self-levelling epoxy", project: "spiro-hq" },
-  { key: "sports", label: "Sports court or stadium", icon: "bi-dribbble", service: "resin-flooring", system: "Sports flooring with stadium-grade protective systems", project: "kasarani" },
+  { key: "sports", label: "Sports court", icon: "bi-dribbble", service: "paint-works", system: "Court surface coating and line marking", project: "turkana-court" },
   { key: "roof", label: "Leaking roof slab", icon: "bi-cloud-rain", service: "waterproofing", system: "Roof slab waterproofing system" },
   { key: "basement", label: "Basement or below-ground structure", icon: "bi-layers", service: "waterproofing", system: "Sub-surface (basement) waterproofing" },
   { key: "tank", label: "Water or chemical tank", icon: "bi-droplet", service: "waterproofing", system: "Tank and retaining structure lining" },
   { key: "bridge", label: "Bridge deck or civil structure", icon: "bi-signpost-2", service: "waterproofing", system: "Bridge deck waterproofing system", project: "dongo-kundu" },
-  { key: "walls", label: "Building walls, market or institution", icon: "bi-building", service: "paint-works", system: "Protective and decorative coating system", project: "chwele-market" },
+  { key: "walls", label: "Building walls, market or institution", icon: "bi-building", service: "paint-works", system: "Protective and decorative coating system" },
 ];
 
-/* Map pins: coordinates from Wikipedia (Nairobi, Mombasa, Nyeri, Kampala) and GeoNames (Limuru for Tilisi; Chwele).
+/* Map pins: coordinates from Wikipedia (Nairobi, Mombasa, Nyeri, Kampala) and GeoNames (Limuru for Tilisi).
    tools/make_map.py checks the same points fall inside the right country. label: name always shown on the map. */
 const MAP_PINS = [
   { name: "Nairobi · Head office", note: "Vision Plaza, Mombasa Road", lat: -1.267, lon: 36.800, hq: true, label: true, dir: "right" },
   { name: "Mombasa", note: "Dongo Kundu bridge deck waterproofing", lat: -4.050, lon: 39.667, label: true, dir: "right" },
   { name: "Nyeri", note: "Antistatic epoxy, Dedan Kimathi University", lat: -0.417, lon: 36.950 },
   { name: "Tilisi, Limuru", note: "Self-levelling epoxy, Skanem", lat: -1.114, lon: 36.642, dir: "left" },
-  { name: "Chwele, Bungoma", note: "Protective paint works, Chwele Modern Market", lat: 0.737, lon: 34.579, label: true, dir: "right" },
   { name: "Kampala", note: "Polyurethane flooring, Piston Pharma", lat: 0.314, lon: 32.581, label: true, dir: "left" },
 ];
 

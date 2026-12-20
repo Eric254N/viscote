@@ -189,24 +189,23 @@
   /* ---------- Renderers ---------- */
   const R = {
     "hero": (el) => {
-      const c = HOME.caseStudy, p = proj(c.project);
-      el.className = "case-hero";
+      const h = HOME.hero;
+      el.className = "photo-hero";
+      el.style.setProperty("--hero-img", `url("${new URL(HOME.heroImage, location.href).href}")`);
       el.innerHTML = `
-        <div class="container-xl case-grid">
-          <div data-aos="fade-up">
-            <p class="kicker mono"><span>${c.kicker[0]}</span><span>${c.kicker[1]}</span></p>
-            <h1>${c.title}</h1>
-            <p class="hero-lead">${c.lead}</p>
-            <dl class="spec">${c.spec.map((r) => `<div><dt class="mono">${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>
+        <div class="photo-hero-bg" aria-hidden="true"></div>
+        <div class="container-xl photo-hero-inner">
+          <div class="photo-hero-copy" data-aos="fade-up">
+            <p class="kicker mono">${h.kicker}</p>
+            <h1>${h.title}</h1>
+            <p class="hero-lead">${h.lead}</p>
+            <p class="hero-sub">${h.sub}</p>
+            <ul class="hero-trust mono">${h.trust.map((x) => `<li>${x}</li>`).join("")}</ul>
             <div class="hero-actions">
-              <a href="contact.html" class="btn-brand">Talk to an engineer <i class="bi bi-arrow-right"></i></a>
-              <a href="projects.html" class="btn-outline-light">All ${PROJECTS.length} projects</a>
+              <a href="contact.html" class="btn-brand">Talk To An Engineer <i class="bi bi-arrow-right"></i></a>
+              <a href="projects.html" class="btn-outline-light">View Our Projects</a>
             </div>
           </div>
-          <figure class="record" data-aos="fade-up" data-aos-delay="150">
-            <img src="${p.image}" alt="${p.title}" fetchpriority="high">
-            <figcaption class="mono"><span>Site record · VisCote'</span><span>${p.place}</span></figcaption>
-          </figure>
         </div>`;
     },
     "finder": (el) => {

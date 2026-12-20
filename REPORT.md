@@ -192,3 +192,9 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 **20 Dec 2026:** the Vercel project was deleted. `viscote-engineering.vercel.app` and the old director photo URLs now return 404.
 
 **Left to do:** back up the code to GitHub, add the domain, and add the Web3Forms key.
+
+## 12. Update of 20 Dec 2026
+
+- **Home hero:** the SPIRO case study is gone from the top. The hero is now a full-width background photo (blue epoxy factory floor) with a slow zoom in and out, and "Engineering Reimagined" written in front. A few supporting lines were added: services, applications and three trust points. The blue and red diagonal stripes stay on the right edge. The zoom stops on devices set to reduce motion. The supplied photo is small (387×516), so a full-size original would make it sharper.
+- **Projects:** Kasarani Stadium & Kamukunji was replaced by the sports court for the Missionary Community of St. Paul the Apostle, Turkana (coating and line marking). The court photo is also used on the About page and the Paint Works service page. Chwele Modern Market was removed along with its photo and map pin, and the map SVG was regenerated.
+

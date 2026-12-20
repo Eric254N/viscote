@@ -32,7 +32,7 @@ Then open http://localhost:5500.
 | What | File |
 |---|---|
 | Phone numbers, email, office, map, form key, WhatsApp | `assets/js/data.js` → `SITE` |
-| Home hero case study, proof bar, vision band | `assets/js/data.js` → `HOME.caseStudy`, `HOME.proof`, `HOME.band` |
+| Home hero (slogan, words, background photo), proof bar, vision band | `assets/js/data.js` → `HOME.hero`, `HOME.heroImage`, `HOME.proof`, `HOME.band` |
 | Services (text, photos, benefits, build-up layers and steps) | `assets/js/data.js` → `SERVICES` (`layers`, `steps`) |
 | Projects, their sector panel and "Demand" line, filters | `assets/js/data.js` → `PROJECTS` (`sector`, `demand`, `gallery`), `PROJECT_SECTORS`, `PROJECT_FILTERS` |
 | Directors, partners | `assets/js/data.js` → `DIRECTORS`, `PARTNERS` |
