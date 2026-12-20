@@ -329,6 +329,7 @@ PAGES = {
                   <select id="c-service" name="service" required>
                     <option value="">Service needed *</option>
                     <option>Resin & Cementitious Flooring</option>
+                    <option>Industrial Concrete Flooring & Special Screeds</option>
                     <option>Waterproofing Systems</option>
                     <option>Premium Paint Works</option>
                     <option>Other / not sure</option>

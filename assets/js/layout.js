@@ -103,6 +103,9 @@
 
   /* ---------- Callback / quote card ---------- */
   const serviceOptions = SERVICES.map((s) => `<option>${s.title}</option>`).join("") + "<option>Other / not sure</option>";
+  /* Keep the Contact page's quote form list in step with SERVICES (so a new service always appears) */
+  const cService = document.getElementById("c-service");
+  if (cService) cService.innerHTML = `<option value="">Service needed *</option>${serviceOptions}`;
   const callbackCard = (variant = "light") => `
     <div class="callback-card cb-${variant}">
       <div class="callback-head">
