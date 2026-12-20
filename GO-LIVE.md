@@ -71,7 +71,7 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 
 </details>
 
-### Step 3 – Turn on email for the forms
+### Step 3 – Turn on email for the forms (DONE 20 Dec 2026: Web3Forms key added; forms send to viscoteengineering@gmail.com)
 1. Go to https://web3forms.com, enter `viscoteengineering@gmail.com` and confirm the email.
 2. Paste the access key into `SITE.web3formsKey` in `assets/js/data.js`.
 3. Run `python tools/pages.py`, then push. Send a test from the Contact page and check the inbox.
