@@ -154,8 +154,7 @@
         <div class="project-body">
           <span class="tag mono">${p.tag}</span>
           <h3>${p.title}</h3>
-          <dl class="record-dl"><dt class="mono">Demand</dt><dd>${p.demand}</dd></dl>
-          ${withText ? `<p>${p.text}</p>` : ""}
+          <dl class="record-dl"><dt class="mono">Challenge</dt><dd>${p.demand}</dd><dt class="mono">Our solution</dt><dd>${p.text}</dd></dl>
         </div>
       </article>
     </div>`;
@@ -195,8 +194,9 @@
       el.style.setProperty("--hero-img-tall", `url("${new URL(HOME.heroImageTall || HOME.heroImage, location.href).href}")`);
       el.innerHTML = `
         <div class="photo-hero-bg" aria-hidden="true"></div>
+        <div class="photo-hero-sheen" aria-hidden="true"></div>
         <div class="container-xl photo-hero-inner">
-          <div class="photo-hero-copy" data-aos="fade-up">
+          <div class="photo-hero-copy">
             <p class="kicker mono">${h.kicker}</p>
             <h1>${h.title}</h1>
             <p class="hero-lead">${h.lead}</p>

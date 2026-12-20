@@ -208,16 +208,16 @@ const PROJECT_SECTORS = [
 ];
 
 const PROJECTS = [
-  { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and cyclical stress", cat: "waterproofing", tag: "Waterproofing Systems", title: "Bridge Deck Waterproofing – Dongo Kundu Bridge", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
-    text: "High-performance waterproofing systems that guard vital civil marine infrastructure against extreme coastal salinity and cyclical stress." },
-  { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research laboratories", cat: "flooring", tag: "Resin Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),
-    text: "Precision electrostatic-dissipative (ESD) epoxy flooring to protect highly sensitive research environments and laboratory infrastructure." },
-  { id: "pharma-pu", sector: "industrial", demand: "International pharmaceutical hygiene standards", cat: "flooring", tag: "Resin Flooring", title: "Polyurethane Flooring – Piston Pharma", place: "Kampala, Uganda", image: local("pharma-pu.webp"),
-    text: "A hygienic, chemical-resistant polyurethane floor built to meet rigorous international pharmaceutical production standards." },
-  { id: "turkana-court", sector: "institutional", demand: "Outdoor court in Turkana's hot, dry climate", cat: "sports", tag: "Sports Court Coating", title: "Sports Court Coating – Missionary Community Of St. Paul The Apostle", place: "Turkana, Kenya", image: local("turkana-court.webp"),
-    text: "Sports court surface coating and precise line marking for the Missionary Community of St. Paul the Apostle in Turkana." },
-  { id: "spiro-hq", sector: "institutional", demand: "Showroom finish with structural rigidity", cat: "flooring", tag: "Resin Flooring", title: "Self-Levelling Epoxy – SPIRO Headquarters", place: "Mombasa Road, Nairobi", image: local("spiro-hq.webp"),
-    text: "A polished, heavy-duty showroom floor that combines a brilliant finish with structural rigidity." },
+  { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and constant traffic stress on a marine bridge deck.", cat: "waterproofing", tag: "Waterproofing Systems", title: "Bridge Deck Waterproofing – Dongo Kundu Bridge", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
+    text: "A high-performance waterproofing system that seals the deck and protects its reinforcement." },
+  { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research equipment in university laboratories.", cat: "flooring", tag: "Resin Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),
+    text: "Electrostatic-dissipative (ESD) epoxy flooring that safely carries static charge away." },
+  { id: "pharma-pu", sector: "industrial", demand: "Meeting international hygiene standards for pharmaceutical production.", cat: "flooring", tag: "Resin Flooring", title: "Polyurethane Flooring – Piston Pharma", place: "Kampala, Uganda", image: local("pharma-pu.webp"),
+    text: "A seamless, chemical-resistant polyurethane floor that is easy to clean and sanitise." },
+  { id: "turkana-court", sector: "institutional", demand: "An outdoor court exposed to Turkana's hot, dry climate.", cat: "sports", tag: "Sports Court Coating", title: "Sports Court Coating – Missionary Community Of St. Paul The Apostle", place: "Turkana, Kenya", image: local("turkana-court.webp"),
+    text: "A durable court surface coating finished with precise line marking." },
+  { id: "spiro-hq", sector: "institutional", demand: "A showroom floor that must look polished and stay rigid under heavy use.", cat: "flooring", tag: "Resin Flooring", title: "Self-Levelling Epoxy – SPIRO Headquarters", place: "Mombasa Road, Nairobi", image: local("spiro-hq.webp"),
+    text: "A self-levelling epoxy floor with a high-gloss, hard-wearing finish." },
 ];
 
 /* System Finder: "what needs protecting?" → the matching service, using only the applications
