@@ -616,8 +616,8 @@ body.header-hidden .info-bar-wrap { top: 12px; }
   background: linear-gradient(100deg, transparent 0%, rgba(159, 176, 255, .0) 30%, rgba(214, 224, 255, .22) 50%, rgba(159, 176, 255, 0) 70%, transparent 100%);
   transform: translateX(-120%) skewX(-18deg); mix-blend-mode: screen; }
 @media (prefers-reduced-motion: no-preference) {
-  .photo-hero-bg { animation: hero-intro 2.6s cubic-bezier(.16, .84, .3, 1) both, hero-drift 30s ease-in-out 2.6s infinite alternate; }
-  .photo-hero-sheen::before { animation: hero-sheen 9s cubic-bezier(.45, 0, .2, 1) 3s infinite; }
+  .photo-hero-bg { animation: hero-intro 2s cubic-bezier(.16, .84, .3, 1) both, hero-drift 18s ease-in-out 2s infinite alternate; }
+  .photo-hero-sheen::before { animation: hero-sheen 6s cubic-bezier(.45, 0, .2, 1) 2.2s infinite; }
   .photo-hero::after { animation: hero-stripes 1.4s cubic-bezier(.16, .84, .3, 1) .5s both; }
   .photo-hero-copy > * { animation: hero-rise 1s cubic-bezier(.16, .84, .3, 1) both; }
   .photo-hero-copy > :nth-child(1) { animation-delay: .35s; }
