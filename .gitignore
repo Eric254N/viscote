@@ -1,0 +1,11 @@
+.vercel
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
+
+.vercel
+.env*
+dist/
+.wrangler/
+MEETING-BRIEF.md

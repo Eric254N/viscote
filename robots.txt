@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://viscote-engineering.pages.dev/sitemap.xml

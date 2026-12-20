@@ -1,0 +1,231 @@
+/* =========================================================
+   VisCote' Engineering Solutions – site content.
+   Edit this file to change company details, services, projects
+   and directors; every page updates from here.
+   Project and director photos come from the company profile;
+   a few background photos are free Unsplash images.
+   ========================================================= */
+const unsplash = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const local = (name) => `assets/img/${name}`;
+
+const SITE = {
+  name: "VisCote'",
+  legalName: "VisCote' Engineering Solutions Limited",
+  shortLegal: "VisCote' Engineering Solutions Ltd",
+  slogan: "Engineering Reimagined",
+  founded: "July 2023",
+  tagline: "Specialist resin flooring, waterproofing and protective coatings across East Africa.",
+  phones: [
+    { label: "+254 705 360 851", href: "+254705360851" },
+    { label: "+254 707 324 537", href: "+254707324537" },
+  ],
+  email: "viscoteengineering@gmail.com",
+  office: ["Vision Plaza, Mombasa Road", "South B, Nairobi, Kenya"],
+  postal: "P.O. Box 52683 – 00100, Nairobi",
+  hours: "", // e.g. "Mon – Fri: 8:00am – 5:00pm". Left empty until VisCote confirms; the Contact page hides it when empty.
+  countries: ["Kenya", "Uganda", "Tanzania", "Rwanda", "Somalia", "Ethiopia"],
+  // To make forms send email directly, create a free access key at https://web3forms.com
+  // (using the company email) and paste it here. Until then, forms open the visitor's
+  // email app with the message already filled in.
+  web3formsKey: "",
+  // Optional WhatsApp number in international format without "+", e.g. "254705360851".
+  whatsapp: "",
+  // Map uses a place search, so it pins the real building. Replace with an exact "Share > Embed" link from Google Maps if you prefer.
+  mapEmbed: "https://maps.google.com/maps?q=Vision%20Plaza%2C%20Mombasa%20Road%2C%20Nairobi&z=16&output=embed",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=Vision%20Plaza%2C%20Mombasa%20Road%2C%20Nairobi",
+};
+
+/* Messages the floating info bar shows while each section is on screen (data-bar="key") */
+const BAR_MESSAGES = {
+  default: "Engineering Reimagined",
+  services: "Flooring, waterproofing & protective coatings",
+  projects: "Trusted on bridges, stadiums, labs & factories",
+  band: "Built to withstand time and environment",
+  team: "Led by a registered civil engineer",
+};
+
+const HOME = {
+  caseStudy: {
+    project: "spiro-hq",
+    kicker: ["Case study", "Resin flooring"],
+    title: "SPIRO Headquarters showroom floor",
+    lead: "A polished, heavy-duty self-levelling epoxy floor that combines a brilliant finish with structural rigidity.",
+    spec: [["Location", "Mombasa Road, Nairobi"], ["System", "Self-levelling epoxy"], ["Use", "Corporate showroom"]],
+  },
+  proof: [
+    ["6", "East African countries"],
+    ["July 2023", "Founded in Nairobi"],
+    ["EBK", "Registered civil engineer as Managing Director"], // EBK registration confirmed current by the client, 19 Dec 2026
+    ["3", "Specialist domains: flooring, waterproofing, coatings"],
+  ],
+  heroImage: local("spiro-hq.webp"),
+  eyebrow: "Engineering Reimagined",
+  heroTitle: "Resin Flooring, Waterproofing & Protective Coatings",
+  heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
+  introTitle: "Welcome To VisCote' Engineering Solutions",
+  introText: "Founded in July 2023, VisCote' pushes the limits of engineering in the construction chemical industry. We follow international best practice, use robust field application techniques and keep investing in research and innovation, so every floor, membrane and coating we apply is built to last.",
+  feature: {
+    title: "Industrial & Resin Flooring Specialists",
+    text: "From self-levelling epoxy in logistics hubs to antistatic floors in university laboratories and hygienic polyurethane in pharmaceutical plants, we install flooring systems engineered for durability, sanitation and heavy industrial traffic.",
+    image: local("spiro-hq.webp"),
+    slug: "resin-flooring",
+  },
+  stats: [
+    { value: 6, suffix: "", label: "East African countries" },
+    { value: 18, suffix: "+", label: "Years of combined director experience" },
+    { value: 7, suffix: "+", label: "Flagship projects delivered" },
+    { value: 2023, suffix: "", label: "Year founded, Nairobi" },
+  ],
+  band: {
+    title: "Built To Withstand Time & Environment",
+    text: "Our vision is to redefine expectations in the construction chemical field by delivering flawless specialised applications and building enduring trust with every stakeholder.",
+    quote: "We approach every challenge with creative, high-performance solutions tailored to the modern construction landscape.",
+    author: "VisCote' Engineering Solutions",
+  },
+};
+
+const SERVICES = [
+  {
+    slug: "resin-flooring", title: "Resin & Cementitious Flooring", short: "Industrial Flooring Systems",
+    icon: "bi-grid-3x3-gap",
+    summary: "Heavy-duty epoxy, polyurethane, antistatic and screed floors for industry, labs and showrooms.",
+    image: local("spiro-hq.webp"), wide: unsplash("1553413077-190dd305871c", 1800), side: local("pharma-pu.webp"),
+    heading: "Cementitious & Resin Flooring Systems",
+    intro: [
+      "We install heavy-duty industrial flooring, self-levelling epoxies, antistatic coatings and specialised structural screeds, engineered for durability, sanitation and resistance to industrial traffic.",
+      "Our systems serve factories, warehouses, pharmaceutical plants, laboratories, hospitals and corporate showrooms, where a floor has to perform every single day.",
+    ],
+    subTitle: "Floors Engineered For The Way You Work",
+    subText: "Every installation starts with proper surface preparation and moisture assessment, followed by a resin system matched to the loads, chemicals and hygiene standards of your facility.",
+    quote: "From antistatic laboratories to pharmaceutical production lines, we build floors to international standards.",
+    benefitsTitle: "Flooring Systems We Install",
+    benefitsIntro: "Specialist systems for demanding commercial and industrial environments:",
+    benefits: [
+      ["Self-levelling epoxy", "seamless, high-gloss floors for logistics hubs, manufacturing and showrooms."],
+      ["Polyurethane (PU) flooring", "hygienic, chemical-resistant floors for food and pharmaceutical production."],
+      ["Antistatic / ESD epoxy", "electrostatic-dissipative floors for laboratories and sensitive equipment."],
+      ["Structural screeds", "cementitious and resin screeds that level and strengthen substrates."],
+      ["Sports flooring", "durable, colourful courts and surfaces for community and national venues."],
+    ],
+    layers: [["Topcoat / seal", "finish"], ["Self-levelling body coat", "load-bearing"], ["Primer", "bond"], ["Prepared concrete substrate", "ground · repaired · tested"]],
+    steps: [["Surface preparation", "Grinding, crack repair and moisture assessment so the system bonds to the concrete."], ["Primer", "Seals the substrate and anchors the layers above it."], ["Body coat", "Self-levelling resin builds a seamless, load-bearing surface."], ["Topcoat", "The finish layer: gloss, anti-slip, antistatic or chemical-resistant, as the space requires."]],
+    projects: ["spiro-hq", "antistatic-lab", "pharma-pu", "skanem-tilisi"],
+  },
+  {
+    slug: "waterproofing", title: "Waterproofing Systems", short: "Structural Protection",
+    icon: "bi-droplet-half",
+    summary: "Membranes and coatings for bridge decks, basements, roof slabs and chemical tanks.",
+    image: local("stadium.webp"), wide: unsplash("1503594384566-461fe158e797", 1800), side: local("bridge-deck.webp"),
+    heading: "Waterproofing Systems For Every Structure",
+    intro: [
+      "We provide comprehensive structural protection, from heavy civil bridge decks to deep sub-surface basements, roof slabs and chemical retaining tanks.",
+      "Each system is selected for the exposure it will face, whether that is coastal salinity, cyclical loading, ground water or aggressive chemicals.",
+    ],
+    subTitle: "Protection That Lasts",
+    subText: "Water is the leading cause of structural deterioration. Our waterproofing protects reinforcement, finishes and the assets inside your building for the long term.",
+    quote: "On the Dongo Kundu bridge deck, our systems guard vital marine infrastructure against coastal salinity and cyclical stress.",
+    benefitsTitle: "Where We Waterproof",
+    benefitsIntro: "Proven systems for civil, commercial and industrial structures:",
+    benefits: [
+      ["Bridge decks", "high-performance membranes for civil and marine infrastructure."],
+      ["Basements", "protection for deep sub-surface structures against ground water."],
+      ["Roof slabs", "durable membranes and coatings for flat concrete roofs."],
+      ["Chemical & water tanks", "linings for retaining tanks and reservoirs."],
+      ["Stadiums & public venues", "protective systems for terraces and large public areas."],
+    ],
+    layers: [["Protection layer / topcoat", "wear & UV"], ["Waterproofing membrane", "watertight barrier"], ["Primer", "bond"], ["Prepared structure", "deck · slab · wall · tank"]],
+    steps: [["Inspection & preparation", "Survey the structure, repair defects and clean the surface for full adhesion."], ["Primer", "Prepares the substrate so the membrane bonds without gaps."], ["Membrane", "A continuous waterproofing layer selected for the exposure: salinity, ground water or chemicals."], ["Protection", "A wearing or protective coat that shields the membrane in service."]],
+    projects: ["dongo-kundu", "kasarani"],
+  },
+  {
+    slug: "paint-works", title: "Premium Paint Works", short: "Protective & Decorative Finishes",
+    icon: "bi-paint-bucket",
+    summary: "Commercial, structural, protective and decorative finishes built for long-term exposure.",
+    image: local("chwele-market.webp"), wide: unsplash("1517581177682-a085bb7ffb15", 1800), side: local("chwele-market.webp"),
+    heading: "Premium Paint Works & Protective Coatings",
+    intro: [
+      "We apply high-grade commercial, structural, protective and aesthetic surface finishes using premium chemical formulations tailored for long-term environmental exposure.",
+      "Our crews coat markets, institutions, commercial buildings and industrial structures, combining surface protection with a clean, professional appearance.",
+    ],
+    subTitle: "Finishes That Protect & Impress",
+    subText: "The right coating extends the life of a structure and lowers maintenance costs. We specify and apply systems from leading manufacturers to suit each surface and environment.",
+    quote: "At Chwele Modern Market, we delivered comprehensive structural coatings for a new public market complex.",
+    benefitsTitle: "Paint & Coating Services",
+    benefitsIntro: "Surface protection and finishes for every type of project:",
+    benefits: [
+      ["Commercial finishes", "interior and exterior paint systems for business premises."],
+      ["Structural coatings", "protective coatings for concrete and steel elements."],
+      ["Protective systems", "coatings that resist weather, abrasion and chemicals."],
+      ["Aesthetic finishes", "decorative paints that lift the look of any space."],
+      ["Public projects", "markets, institutions and community facilities."],
+    ],
+    layers: [["Finish coats", "colour & protection"], ["Undercoat", "build & opacity"], ["Primer / sealer", "adhesion"], ["Prepared surface", "cleaned · repaired"]],
+    steps: [["Surface preparation", "Cleaning, repairs and making good so the coating system adheres properly."], ["Primer / sealer", "Stabilises the surface and improves adhesion."], ["Undercoat", "Builds film thickness and evens out the surface."], ["Finish coats", "Premium formulations for long-term environmental exposure."]],
+    projects: ["chwele-market"],
+  },
+];
+
+const PROJECT_FILTERS = [
+  { key: "flooring", label: "Resin Flooring" },
+  { key: "waterproofing", label: "Waterproofing" },
+  { key: "sports", label: "Sports Flooring" },
+  { key: "paint", label: "Paint Works" },
+];
+
+const PROJECT_SECTORS = [
+  { key: "infrastructure", title: "Infrastructure & Public Works", icon: "bi-signpost-split" },
+  { key: "industrial", title: "Industrial & Pharmaceutical", icon: "bi-buildings" },
+  { key: "institutional", title: "Commercial & Institutional", icon: "bi-mortarboard" },
+];
+
+const PROJECTS = [
+  { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and cyclical stress", cat: "waterproofing", tag: "Waterproofing Systems", title: "Dongo Kundu Bridge Deck Waterproofing", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
+    text: "High-performance waterproofing systems that guard vital civil marine infrastructure against extreme coastal salinity and cyclical stress." },
+  { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research laboratories", cat: "flooring", tag: "Industrial Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),
+    text: "Precision electrostatic-dissipative (ESD) epoxy flooring to protect highly sensitive research environments and laboratory infrastructure." },
+  { id: "pharma-pu", sector: "industrial", demand: "International pharmaceutical hygiene standards", cat: "flooring", tag: "Resin Flooring", title: "Polyurethane Flooring – Piston Pharma", place: "Kampala, Uganda", image: local("pharma-pu.webp"),
+    text: "A hygienic, chemical-resistant polyurethane floor built to meet rigorous international pharmaceutical production standards." },
+  { id: "skanem-tilisi", sector: "industrial", demand: "High-traffic logistics and precision manufacturing", cat: "flooring", tag: "Specialised Coating", title: "Self-Levelling Epoxy – Skanem Tilisi", place: "Tilisi, Kenya", image: unsplash("1586528116311-ad8dd3c8310d", 1000), stock: true,
+    text: "Seamless self-levelling epoxy coatings optimised for high-traffic logistics hubs and precision manufacturing spaces." },
+  { id: "kasarani", sector: "infrastructure", demand: "High-profile national athletic venue", cat: "sports", tag: "Sports Flooring & Waterproofing", title: "Kasarani Stadium & Kamukunji Community Centre", place: "Nairobi, Kenya", image: local("stadium.webp"), gallery: [local("sports-court.webp")],
+    text: "Sports flooring and stadium-grade protective systems for high-profile public community areas and national athletic infrastructure." },
+  { id: "chwele-market", sector: "infrastructure", demand: "New public market complex", cat: "paint", tag: "Paint Works", title: "Chwele Modern Market Protective Paint Works", place: "Bungoma County, Kenya", image: local("chwele-market.webp"),
+    text: "Comprehensive structural surface coatings and paint works for a newly established local authority market complex." },
+  { id: "spiro-hq", sector: "institutional", demand: "Showroom finish with structural rigidity", cat: "flooring", tag: "Resin Flooring", title: "Self-Levelling Epoxy – SPIRO Headquarters", place: "Mombasa Road, Nairobi", image: local("spiro-hq.webp"),
+    text: "A polished, heavy-duty showroom floor that combines a brilliant finish with structural rigidity." },
+];
+
+/* System Finder: "what needs protecting?" → the matching service, using only the applications
+   the company profile lists. project: an example from PROJECTS (optional). */
+const FINDER = [
+  { key: "warehouse", label: "Warehouse or factory floor", icon: "bi-box-seam", service: "resin-flooring", system: "Self-levelling epoxy or structural screed", project: "skanem-tilisi" },
+  { key: "lab", label: "Laboratory or electronics area", icon: "bi-cpu", service: "resin-flooring", system: "Antistatic / ESD epoxy flooring", project: "antistatic-lab" },
+  { key: "pharma", label: "Pharmaceutical or food production", icon: "bi-capsule", service: "resin-flooring", system: "Hygienic, chemical-resistant polyurethane flooring", project: "pharma-pu" },
+  { key: "showroom", label: "Showroom or office floor", icon: "bi-shop", service: "resin-flooring", system: "Polished self-levelling epoxy", project: "spiro-hq" },
+  { key: "sports", label: "Sports court or stadium", icon: "bi-dribbble", service: "resin-flooring", system: "Sports flooring with stadium-grade protective systems", project: "kasarani" },
+  { key: "roof", label: "Leaking roof slab", icon: "bi-cloud-rain", service: "waterproofing", system: "Roof slab waterproofing system" },
+  { key: "basement", label: "Basement or below-ground structure", icon: "bi-layers", service: "waterproofing", system: "Sub-surface (basement) waterproofing" },
+  { key: "tank", label: "Water or chemical tank", icon: "bi-droplet", service: "waterproofing", system: "Tank and retaining structure lining" },
+  { key: "bridge", label: "Bridge deck or civil structure", icon: "bi-signpost-2", service: "waterproofing", system: "Bridge deck waterproofing system", project: "dongo-kundu" },
+  { key: "walls", label: "Building walls, market or institution", icon: "bi-building", service: "paint-works", system: "Protective and decorative coating system", project: "chwele-market" },
+];
+
+/* Map pins: coordinates from Wikipedia (Nairobi, Mombasa, Nyeri, Kampala) and GeoNames (Limuru for Tilisi; Chwele).
+   tools/make_map.py checks the same points fall inside the right country. label: name always shown on the map. */
+const MAP_PINS = [
+  { name: "Nairobi · Head office", note: "Vision Plaza, Mombasa Road", lat: -1.267, lon: 36.800, hq: true, label: true, dir: "right" },
+  { name: "Mombasa", note: "Dongo Kundu bridge deck waterproofing", lat: -4.050, lon: 39.667, label: true, dir: "right" },
+  { name: "Nyeri", note: "Antistatic epoxy, Dedan Kimathi University", lat: -0.417, lon: 36.950 },
+  { name: "Tilisi, Limuru", note: "Self-levelling epoxy, Skanem", lat: -1.114, lon: 36.642, dir: "left" },
+  { name: "Chwele, Bungoma", note: "Protective paint works, Chwele Modern Market", lat: 0.737, lon: 34.579, label: true, dir: "right" },
+  { name: "Kampala", note: "Polyurethane flooring, Piston Pharma", lat: 0.314, lon: 32.581, label: true, dir: "left" },
+];
+
+const DIRECTORS = [
+  { name: "Eng. Erick Ngesa", role: "CEO & Managing Director",
+    bio: "A civil engineer registered with the Engineers Board of Kenya, Erick holds a Master's degree in Project Management from the University of Cape Town. With over 8 years of hands-on experience in complex construction and large-scale project management, he leads corporate strategy and engineering excellence at VisCote'." },
+  { name: "Mr. Nicholas Omondi", role: "Operations Director",
+    bio: "Nicholas leads logistics and cross-border delivery. With more than 10 years of specialised experience in the construction chemical industry, he has earned deep trust among clients and partners, and has expanded VisCote' operations into Tanzania, Uganda, Rwanda, Somalia and Ethiopia." },
+];
+
+const PARTNERS = ["Mapei", "Sika", "Crown Paints Kenya", "Saint-Gobain", "Bostik", "Muthokinju Paints & Cement", "DuraCoat", "Ministry of Sports, Culture & the Arts"];

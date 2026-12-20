@@ -1,0 +1,26 @@
+# Copies every push on main to the Hugging Face static Space (free mirror of the site).
+# Setup: add a Hugging Face *write* token as the repository secret HF_TOKEN,
+# and set HF_SPACE below to "<hf-username>/<space-name>".
+name: Sync to Hugging Face Space
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  HF_SPACE: joe254h/viscote-engineering
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - name: Push to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "HF_TOKEN secret not set; skipping."; exit 0; fi
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
