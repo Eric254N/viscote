@@ -54,7 +54,7 @@ Until then, the forms open the visitor's email app with the message already fill
 | Service | Role | Cost |
 |---|---|---|
 | GitHub | Source code and history | Free |
-| Cloudflare Pages | Main live site (https://viscote-engineering.pages.dev), global CDN, HTTPS, commercial use allowed | Free |
+| Cloudflare Pages | Main live site (https://viscoteengineering.co.ke), global CDN, HTTPS, commercial use allowed | Free |
 | Hugging Face Space (static) | Mirror / backup copy | Free |
 | Web3Forms | Form submissions to email | Free |
 | Custom domain (optional) | e.g. `viscote.co.ke` or `viscote.com` | about $10–15 per year |

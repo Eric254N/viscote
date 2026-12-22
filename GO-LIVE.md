@@ -4,7 +4,7 @@
 
 ## Done 19 Dec 2026: hosting moved to Cloudflare Pages
 
-The site now runs on Cloudflare Pages at **https://viscote-engineering.pages.dev**. Security and cache headers are in `_headers`, and the Hugging Face Space now shows the Cloudflare site. The old Vercel project was deleted on 20 Dec 2026, so Step 6 is done.
+The site now runs on Cloudflare Pages at **https://viscoteengineering.co.ke**. Security and cache headers are in `_headers`, and the Hugging Face Space now shows the Cloudflare site. The old Vercel project was deleted on 20 Dec 2026, so Step 6 is done.
 
 ### Why it moved off Vercel's free plan
 
@@ -20,7 +20,7 @@ Vercel's Terms of Service, section 4 ("Hobby Plan"), allow the free plan **only 
 | 2 | **Cloudflare Pages** | Hosts the live website (CDN, HTTPS) | Cloudflare account; no key in the site | Free |
 | 3 | **Web3Forms** | Sends Callback and Quote form submissions to `viscoteengineering@gmail.com` | **Access key**, pasted into `SITE.web3formsKey` in `assets/js/data.js`. Safe to be public: it only lets people send to that inbox. | Free, 250 submissions a month |
 | 4 | **Domain name** | `viscote.co.ke` (or `.com`) instead of a `*.pages.dev` address | Registrar account (e.g. Truehost, KenyaWebExperts, HostPinnacle) | About KES 999–1,500 a year for `.co.ke` |
-| 5 | **Cloudflare DNS + Email Routing** | Points the domain at the site; forwards `info@viscote.co.ke` to the Gmail inbox | Same Cloudflare account | Free |
+| 5 | **Cloudflare DNS** | Points the domain at the site and at Zoho Mail (Free plan: eric@, nicholas@, with info@ in Eric's mailbox) | Same Cloudflare account | Free |
 | 6 | **OpenStreetMap tiles** (already in use) | The live "Where we work" map | No key. Attribution is shown, as the tile usage policy requires. | Free for normal company-site traffic. If traffic grows a lot, switch to a free MapTiler or Stadia Maps key. |
 | 7 | **Google Maps embed** (already in use) | Contact-page map of Vision Plaza | No key; uses the public embed link | Free |
 | 8 | **Google Business Profile** | Shows VisCote in Google Maps and local search ("waterproofing Nairobi"); collects reviews | Google account; verify by phone, video or postcard | Free |
@@ -48,7 +48,7 @@ Never put secret keys (anything marked "secret" or "private") in `data.js`. Ever
    ```
 
 ### Step 2 – Host on Cloudflare Pages (DONE 19 Dec 2026)
-Live at https://viscote-engineering.pages.dev (Pages project `viscote-engineering`).
+Live at https://viscoteengineering.co.ke (Pages project `viscote-engineering` in Eric's Cloudflare account). The first copy, in the previous account, was deleted on 22 Dec 2026.
 
 **To publish a change:**
 1. In the `construction-website` folder, run `python tools/pages.py` if you changed page structure.
@@ -80,7 +80,7 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 1. Buy `viscote.co.ke` from a KENIC-accredited registrar. A `.co.ke` needs the company's registration details (certificate PVT-Y2ULJAJ6).
 2. In Cloudflare, use **Add site** for the domain, then at the registrar change the nameservers to the two Cloudflare gives you.
 3. In the Pages project, go to **Custom domains → Set up a domain** and add `viscote.co.ke` and `www.viscote.co.ke`.
-4. Under **Email → Email Routing**, forward `info@viscote.co.ke` to the Gmail inbox.
+4. Email runs on Zoho Mail (since 22 Dec 2026). Do not turn Cloudflare Email Routing back on: it would replace Zoho's mail records.
 5. In `tools/pages.py`, set `SITE_URL = "https://viscote.co.ke"`, run it, and push. This updates links, the sitemap and the share image address.
 
 ### Step 5 – Get found on Google
@@ -90,7 +90,7 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 
 ### Step 6 – Retire the Vercel copy (DONE 20 Dec 2026: project deleted, old addresses return 404)
 1. Once the Cloudflare site works on the domain, delete the `viscote-engineering` project in the Vercel dashboard. This also removes older deployment URLs that still show the director photos.
-2. Hugging Face Space: already points at `viscote-engineering.pages.dev` (done 19 Dec 2026). When the domain is live, change it to frame `https://viscote.co.ke`.
+2. Hugging Face Space: points at `https://viscoteengineering.co.ke` (done).
 3. When the domain is live, set `SITE_URL` in `tools/pages.py` to it, then rebuild and redeploy.
 
 ## Still needed from VisCote
