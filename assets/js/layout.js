@@ -117,7 +117,7 @@
         <p>Talk to our experts today</p>
         <a ${waAttrs(phone1)} class="callback-link"><i class="bi bi-whatsapp"></i> ${phone1.label}</a>
       </div>
-      <form class="site-form" data-subject="Callback request from the website" novalidate>
+      <form class="site-form" data-subject="New callback request" novalidate>
         <label class="visually-hidden" for="cb-name-${variant}">Your name</label>
         <input id="cb-name-${variant}" name="name" type="text" placeholder="Your Name *" autocomplete="name" required>
         <label class="visually-hidden" for="cb-phone-${variant}">Phone number</label>

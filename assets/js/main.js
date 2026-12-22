@@ -144,7 +144,10 @@
 
       const data = new FormData(form);
       data.delete("botcheck");
-      const subject = form.dataset.subject || "Website enquiry";
+      // e.g. "New quote request: Waterproofing Systems (Jane Doe)"
+      const field = (k) => String(data.get(k) || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      const subject = (form.dataset.subject || "New website enquiry")
+        + (field("service") ? `: ${field("service")}` : "") + (field("name") ? ` (${field("name")})` : "");
       const btn = $("button[type=submit]", form);
       const label = btn.innerHTML;
 
@@ -152,8 +155,8 @@
         btn.disabled = true; btn.innerHTML = "Sending…";
         try {
           data.append("access_key", SITE.web3formsKey);
-          data.append("subject", `${subject} – ${SITE.name}`);
-          data.append("from_name", `${SITE.name} website`);
+          data.append("subject", subject);
+          data.append("from_name", SITE.legalName);
           const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
           const j = await r.json();
           if (!j.success) throw new Error(j.message || "Could not send");

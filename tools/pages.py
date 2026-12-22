@@ -328,7 +328,7 @@ PAGES = {
             <div class="contact-form-card">
               <h2>Request a Quote</h2>
               <p class="muted">Fields marked * are required.</p>
-              <form class="site-form" data-subject="Quote request from the website" novalidate>
+              <form class="site-form" data-subject="New quote request" novalidate>
                 <div><label class="visually-hidden" for="c-name">Your name</label><input id="c-name" name="name" type="text" placeholder="Your Name *" autocomplete="name" required></div>
                 <div><label class="visually-hidden" for="c-company">Company</label><input id="c-company" name="company" type="text" placeholder="Company / Organisation" autocomplete="organization"></div>
                 <div><label class="visually-hidden" for="c-email">Email</label><input id="c-email" name="email" type="email" placeholder="Email Address *" autocomplete="email" required></div>
