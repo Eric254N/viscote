@@ -16,7 +16,7 @@ NAME = "VisCote' Engineering Solutions Limited"  # full name shown by Google nex
 # Version tag for CSS/JS links. Assets are cached for a week (vercel.json), so the tag
 # changes whenever their contents change and returning visitors get the new files.
 _assets = ["assets/css/style.css", "assets/js/data.js", "assets/js/layout.js", "assets/js/main.js",
-           "assets/img/coverage-map.svg", "assets/data/served-countries.geojson"]
+           "assets/img/coverage-map.svg", "assets/data/served-countries.geojson", "tools/build_dist.py"]
 V = hashlib.sha1(b"".join((ROOT / a).read_bytes() for a in _assets)).hexdigest()[:8]
 
 HEAD = """<!DOCTYPE html>
