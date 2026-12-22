@@ -10,6 +10,9 @@
   const svc = (slug) => SERVICES.find((s) => s.slug === slug);
   const proj = (id) => PROJECTS.find((p) => p.id === id);
   const phone1 = SITE.phones[0];
+  /* Every phone number shown as text opens a WhatsApp chat; the phone-icon buttons still place a call */
+  const waHref = (p) => `https://wa.me/${p.href.replace(/\D/g, "")}?text=${encodeURIComponent(SITE.whatsappText)}`;
+  const waAttrs = (p) => `href="${waHref(p)}" target="_blank" rel="noopener" aria-label="WhatsApp ${p.label}"`;
   // version tag from this script's own ?v= (set by tools/pages.py), reused for map assets
   const ASSET_V = (() => { try { const v = new URL(document.currentScript.src).searchParams.get("v"); return v ? `?v=${v}` : ""; } catch (e) { return ""; } })();
 
@@ -85,7 +88,7 @@
         ${logo()}
         <nav class="main-nav" aria-label="Main"><ul>${navHTML}</ul></nav>
         <div class="header-contact">
-          <a href="tel:${phone1.href}"><i class="bi bi-telephone-fill"></i><span>${phone1.label}</span></a>
+          <a ${waAttrs(phone1)} class="hc-phone"><i class="bi bi-whatsapp"></i><span>${phone1.label}</span></a>
           <a href="mailto:${SITE.email}" class="hc-email"><i class="bi bi-send-fill"></i><span>${SITE.email}</span></a>
           <a href="contact.html" class="btn-brand btn-sm d-none d-xl-inline-flex">Get a Quote</a>
         </div>
@@ -95,7 +98,7 @@
       <div class="mobile-menu" id="mobile-menu" hidden>
         <ul>${navHTML}</ul>
         <div class="mobile-menu-contact">
-          ${SITE.phones.map((p) => `<a href="tel:${p.href}"><i class="bi bi-telephone-fill"></i> ${p.label}</a>`).join("")}
+          ${SITE.phones.map((p) => `<a ${waAttrs(p)}><i class="bi bi-whatsapp"></i> ${p.label}</a>`).join("")}
           <a href="mailto:${SITE.email}"><i class="bi bi-send-fill"></i> ${SITE.email}</a>
         </div>
       </div>`;
@@ -112,7 +115,7 @@
         <span class="callback-icon"><img src="assets/img/logo-mark.webp" alt="" width="30" height="40"></span>
         <h2 class="callback-title">Have a Project for Us?</h2>
         <p>Talk to our experts today</p>
-        <a href="tel:${phone1.href}" class="callback-link"><i class="bi bi-telephone-fill"></i> ${phone1.label}</a>
+        <a ${waAttrs(phone1)} class="callback-link"><i class="bi bi-whatsapp"></i> ${phone1.label}</a>
       </div>
       <form class="site-form" data-subject="Callback request from the website" novalidate>
         <label class="visually-hidden" for="cb-name-${variant}">Your name</label>
@@ -183,7 +186,7 @@
         <a href="contact.html" class="btn-white">Get in Touch With Us <i class="bi bi-arrow-right"></i></a>
         <div class="cta-links">
           <a href="mailto:${SITE.email}"><i class="bi bi-send-fill"></i> ${SITE.email}</a>
-          <a href="tel:${phone1.href}"><i class="bi bi-telephone-fill"></i> Call ${phone1.label}</a>
+          <a ${waAttrs(phone1)}><i class="bi bi-whatsapp"></i> WhatsApp ${phone1.label}</a>
         </div>
       </div>
     </section>`;
@@ -383,7 +386,7 @@
         </div>
       </div>`).join("")),
     "contact-info": (el) => (el.innerHTML = `
-      <li><span class="ci-icon"><i class="bi bi-telephone-fill"></i></span><div><strong>Call us</strong>${SITE.phones.map((p) => `<a href="tel:${p.href}">${p.label}</a>`).join("")}</div></li>
+      <li><span class="ci-icon"><i class="bi bi-whatsapp"></i></span><div><strong>WhatsApp us</strong>${SITE.phones.map((p) => `<a ${waAttrs(p)}>${p.label}</a>`).join("")}</div></li>
       <li><span class="ci-icon"><i class="bi bi-send-fill"></i></span><div><strong>Email us</strong><a href="mailto:${SITE.email}">${SITE.email}</a></div></li>
       <li><span class="ci-icon"><i class="bi bi-geo-alt-fill"></i></span><div><strong>Visit us</strong><span>${SITE.office.join("<br>")}</span><span class="muted">${SITE.postal}</span></div></li>${SITE.linkedin ? `
       <li><span class="ci-icon"><i class="bi bi-linkedin"></i></span><div><strong>Follow us</strong><a href="${SITE.linkedin}" target="_blank" rel="noopener">VisCote' on LinkedIn</a></div></li>` : ""}${SITE.hours ? `
@@ -466,7 +469,7 @@
             <span><strong>Since ${SITE.founded.split(" ")[1]}</strong><small>Nairobi, Kenya</small></span>
           </div>
           <p class="info-msg" aria-live="polite">${BAR_MESSAGES.default}</p>
-          <a href="tel:${phone1.href}" class="btn-brand"><i class="bi bi-telephone-fill"></i> ${phone1.label}</a>
+          <a ${waAttrs(phone1)} class="btn-brand"><i class="bi bi-whatsapp"></i> ${phone1.label}</a>
         </div>
       </div>`;
   });
@@ -492,7 +495,7 @@
             <div class="footer-icons">
               <a href="mailto:${SITE.email}" aria-label="Email us"><i class="bi bi-envelope-fill"></i></a>
               <a href="tel:${phone1.href}" aria-label="Call us"><i class="bi bi-telephone-fill"></i></a>
-              ${SITE.whatsapp ? `<a href="https://wa.me/${SITE.whatsapp}" aria-label="WhatsApp us" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>` : ""}
+              <a ${waAttrs(phone1)}><i class="bi bi-whatsapp"></i></a>
               <a href="${SITE.mapLink}" aria-label="Find us on the map" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i></a>
               ${SITE.linkedin ? `<a href="${SITE.linkedin}" aria-label="VisCote' on LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>` : ""}
             </div>
@@ -512,12 +515,15 @@
         </div>
         <div class="footer-bottom">
           <a href="mailto:${SITE.email}">${SITE.email}</a>
-          <span>Call ${SITE.phones.map((p) => `<a href="tel:${p.href}">${p.label}</a>`).join(" / ")}</span>
+          <span>WhatsApp ${SITE.phones.map((p) => `<a ${waAttrs(p)}>${p.label}</a>`).join(" / ")}</span>
           <span>${SITE.office[0]}, Nairobi</span>
           <span>© ${new Date().getFullYear()} ${SITE.legalName}</span>
         </div>
       </div>`;
   }
+
+  // floating WhatsApp chat (first number); shows only the icon on phones
+  document.body.insertAdjacentHTML("beforeend", `<a href="${waHref(phone1)}" class="wa-chat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i><span>Chat on WhatsApp</span></a>`);
 
   // back-to-top
   document.body.insertAdjacentHTML("beforeend", `<a href="#" class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>`);

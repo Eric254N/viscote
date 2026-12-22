@@ -28,8 +28,8 @@ const SITE = {
   // (using the company email) and paste it here. Until then, forms open the visitor's
   // email app with the message already filled in.
   web3formsKey: "5659b625-4bca-40ed-b5ed-56bfebdd96f2", // Web3Forms access key (public by design; sends only to the inbox it was created for)
-  // Optional WhatsApp number in international format without "+", e.g. "254705360851".
-  whatsapp: "",
+  // Phone numbers on the site open WhatsApp with this message already typed in.
+  whatsappText: "Hello VisCote' Engineering Solutions, I would like to enquire about your services.",
   linkedin: "https://www.linkedin.com/company/viscote-engineering-solutions-limited/",
   // Map uses a place search, so it pins the real building. Replace with an exact "Share > Embed" link from Google Maps if you prefer.
   mapEmbed: "https://maps.google.com/maps?q=Vision%20Plaza%2C%20Mombasa%20Road%2C%20Nairobi&z=16&output=embed",

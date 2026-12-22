@@ -318,7 +318,7 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1399.98px) {
-  .header-contact > a[href^="tel"] span { display: none; }
+  .header-contact > .hc-phone span { display: none; }
 }
 @media (max-width: 1199.98px) {
   .main-nav, .header-contact { display: none; }
@@ -684,3 +684,28 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 @media (max-width: 991.98px) {
   .fact, .fact-reach, .fact-services { grid-column: 1 / -1; }
 }
+
+/* ---------- WhatsApp chat ---------- */
+.wa-chat { position: fixed; right: 20px; bottom: 20px; z-index: 950; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 6px 20px 6px 6px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 500; font-size: 16px; box-shadow: 0 6px 24px rgba(12, 30, 58, .22); transition: box-shadow .2s; }
+.wa-chat i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; font-size: 26px; line-height: 1; }
+.wa-chat:hover { color: var(--ink); box-shadow: 0 8px 30px rgba(12, 30, 58, .34); }
+.wa-chat:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.to-top { bottom: 84px; }
+.footer-bottom { padding-right: 220px; }
+.footer-bottom a[href*="wa.me"] { white-space: nowrap; }
+.contact-list .ci-icon { display: grid; color: var(--red); }
+.contact-list li > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767.98px) {
+  .wa-chat { width: 56px; height: 56px; padding: 0; background: #25d366; }
+  .wa-chat i { font-size: 32px; }
+  .wa-chat span { display: none; }
+  .to-top { right: 24px; bottom: 88px; }
+  .footer-bottom { padding-right: 76px; }
+}
+/* WhatsApp green logo wherever a number opens a chat */
+a:not(.btn-brand):not(.wa-chat) > .bi-whatsapp.bi-whatsapp, .header-contact > a.hc-phone:not(.btn-brand) i { color: #25d366; }
+.header-contact > .hc-phone i { font-size: 20px; }
+.contact-list .ci-icon:has(.bi-whatsapp), .footer-icons a:has(.bi-whatsapp) { background: #25d366; color: #fff; }
+.footer-icons a:has(.bi-whatsapp) > .bi-whatsapp.bi-whatsapp { color: #fff; }
+.btn-brand > .bi-whatsapp { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #25d366; color: #fff; font-size: 16px; line-height: 1; }
+@media print { .wa-chat, .to-top { display: none; } }
