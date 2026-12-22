@@ -1,4 +1,4 @@
-"""Builds assets/img/share-card-v2.jpg (1200x630): the preview card shown when the site is shared
+"""Builds assets/img/share-card-v3.jpg (1200x630): the preview card shown when the site is shared
 on WhatsApp, LinkedIn, Facebook or X. Those apps keep old pictures, so give a changed card a new
 file name here and in tools/pages.py. Run from the site folder:  python tools/make_og.py
 """
@@ -57,13 +57,13 @@ card.paste(plate, (60, 56), pm)
 # Slogan, the four services and the web address
 f1 = font(bold, 62)
 d.text((60, 214), "Engineering", font=f1, fill="white")
-d.text((60, 284), "Reimagined...", font=f1, fill="white")
+d.text((60, 284), "reimagined...", font=f1, fill="white")
 f2, y = font(bold, 25), 384
 for line in ["Resin Flooring", "Industrial Concrete Flooring & Screeds", "Waterproofing Systems", "Premium Paint Works"]:
     d.text((62, y), line, font=f2, fill=(222, 228, 245))
     y += 37
 d.text((62, 552), "viscoteengineering.co.ke", font=font(bold, 25), fill=(159, 176, 255))
 
-out = ROOT / "assets/img/share-card-v2.jpg"
+out = ROOT / "assets/img/share-card-v3.jpg"
 card.save(out, "JPEG", quality=86, optimize=True, progressive=True)
 print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")

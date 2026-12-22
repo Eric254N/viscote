@@ -12,7 +12,7 @@ const SITE = {
   name: "VisCote'",
   legalName: "VisCote' Engineering Solutions Limited",
   shortLegal: "VisCote' Engineering Solutions Ltd",
-  slogan: "Engineering Reimagined...",
+  slogan: "Engineering reimagined...",
   founded: "July 2023",
   tagline: "Specialist resin flooring, industrial concrete floors and screeds, waterproofing and protective coatings across East Africa.",
   phones: [
@@ -38,7 +38,7 @@ const SITE = {
 
 /* Messages the floating info bar shows while each section is on screen (data-bar="key") */
 const BAR_MESSAGES = {
-  default: "Engineering Reimagined...",
+  default: "Engineering reimagined...",
   services: "Resin floors, concrete & screeds, waterproofing & coatings",
   projects: "Trusted on bridges, labs, factories & courts",
   band: "Built to withstand time and environment",
@@ -48,7 +48,7 @@ const BAR_MESSAGES = {
 const HOME = {
   hero: {
     kicker: "VisCote' Engineering Solutions Limited",
-    title: "Engineering Reimagined...",
+    title: "Engineering reimagined...",
     lead: "Resin Flooring, Industrial Concrete Flooring & Special Screeds, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
     sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
   },
@@ -73,7 +73,7 @@ const HOME = {
     { label: "Concrete flooring", wide: local("hero-concrete-v2.webp"), tall: local("hero-concrete-v2-tall.webp"), pos: "center 55%", tallPos: "center center" },
     { label: "Paint works", wide: local("hero-paint-v2.webp"), tall: local("hero-paint-v2-tall.webp"), pos: "70% center", tallPos: "center center" },
   ],
-  eyebrow: "Engineering Reimagined...",
+  eyebrow: "Engineering reimagined...",
   heroTitle: "Resin Flooring, Concrete Floors & Screeds, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
   introTitle: "Welcome To VisCote' Engineering Solutions Limited",

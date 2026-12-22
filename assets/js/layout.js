@@ -181,7 +181,7 @@
   const ctaBand = () => `
     <section class="cta-band" data-bar="band">
       <div class="container-xl text-center" data-aos="fade-up">
-        <p class="eyebrow light">${SITE.slogan}</p>
+        <p class="eyebrow light slogan">${SITE.slogan}</p>
         <h2>${SERVICES.map((s) => s.band || s.title).join(" · ")}</h2>
         <a href="contact.html" class="btn-white">Get in Touch With Us <i class="bi bi-arrow-right"></i></a>
         <div class="cta-links">

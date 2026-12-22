@@ -33,7 +33,7 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{site}/assets/img/share-card-v2.jpg">
+  <meta property="og:image" content="{site}/assets/img/share-card-v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -72,8 +72,8 @@ SCHEMA = '  <script type="application/ld+json">\n' + json.dumps({"@context": "ht
      "alternateName": ["VisCote Engineering Solutions Limited", "VisCote' Engineering Solutions", "VisCote", "viscoteengineering.co.ke"],
      "publisher": {"@id": f"{SITE_URL}/#company"}},
     {"@type": "GeneralContractor", "@id": f"{SITE_URL}/#company", "name": NAME, "alternateName": "VisCote",
-     "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo-full.png", "image": f"{SITE_URL}/assets/img/share-card-v2.jpg",
-     "slogan": "Engineering Reimagined", "foundingDate": "2023-07", "email": "info@viscoteengineering.co.ke",
+     "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo-full.png", "image": f"{SITE_URL}/assets/img/share-card-v3.jpg",
+     "slogan": "Engineering reimagined", "foundingDate": "2023-07", "email": "info@viscoteengineering.co.ke",
      "telephone": ["+254707324537", "+254705360851"],
      "sameAs": ["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
      "address": {"@type": "PostalAddress", "streetAddress": "Vision Plaza, Mombasa Road", "addressLocality": "Nairobi", "addressCountry": "KE"},
@@ -164,7 +164,7 @@ PAGES = {
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>About Us</span></nav>
         <p class="eyebrow">Who We Are</p>
-        <h1>Engineering Reimagined For East Africa</h1>
+        <h1>Engineering reimagined for East Africa</h1>
       </div>
     </section>
 
@@ -173,7 +173,7 @@ PAGES = {
         <div class="row g-5 align-items-center">
           <div class="col-lg-6" data-aos="fade-up">
             <p class="lead-text"><strong>VisCote' Engineering Solutions Limited</strong> was founded in July 2023 by two partners, Eng. Erick Ngesa and Mr. Nicholas Omondi.</p>
-            <p class="lead-text">We push the limits of engineering in the construction chemical industry through rigorous adherence to international best practice, robust field application techniques and ongoing research and innovation. Guided by our slogan, <em>Engineering Reimagined</em>, we approach every challenge with creative, high-performance solutions.</p>
+            <p class="lead-text">We push the limits of engineering in the construction chemical industry through rigorous adherence to international best practice, robust field application techniques and ongoing research and innovation. Guided by our slogan, <em>Engineering reimagined</em>, we approach every challenge with creative, high-performance solutions.</p>
             <div class="vision-box mt-4">
               <h3>Our Vision & Philosophy</h3>
               <p>To redefine expectations in the construction chemical field by delivering flawless specialised applications, building enduring stakeholder trust, and engineering resilient solutions that withstand the test of time and environment.</p>

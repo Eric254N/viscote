@@ -54,6 +54,7 @@ p { margin: 0 0 1em; }
 }
 /* no decorative dash before eyebrow labels (client request, Dec 2026) */
 .eyebrow.light { color: #fff; }
+.eyebrow.slogan { text-transform: none; font-size: 16px; letter-spacing: .04em; } /* the slogan keeps its small r */
 .h-md { font-size: clamp(28px, 1.4vw + 16px, 40px); }
 
 /* ---------- Buttons ---------- */
