@@ -1,5 +1,6 @@
-"""Builds assets/img/og-image.jpg (1200x630): the preview card shown when the site is shared
-on WhatsApp, LinkedIn, Facebook or X. Run from the site folder:  python tools/make_og.py
+"""Builds assets/img/share-card-v2.jpg (1200x630): the preview card shown when the site is shared
+on WhatsApp, LinkedIn, Facebook or X. Those apps keep old pictures, so give a changed card a new
+file name here and in tools/pages.py. Run from the site folder:  python tools/make_og.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -23,9 +24,9 @@ regular = ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "DejaVu
 
 card = Image.new("RGB", (W, H), NAVY)
 
-# Right side: VisCote's own SPIRO HQ floor photo, cover-cropped, fading into navy on the left
-photo = Image.open(ROOT / "assets/img/spiro-hq.webp").convert("RGB")
-pw, ph = 620, H
+# Right side: the home page's first slide, cover-cropped, fading into navy on the left
+photo = Image.open(ROOT / "assets/img/hero-hall.webp").convert("RGB")
+pw, ph = 700, H
 scale = max(pw / photo.width, ph / photo.height)
 photo = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
 left, top = (photo.width - pw) // 2, (photo.height - ph) // 2
@@ -53,15 +54,16 @@ pm = Image.new("L", plate.size, 0)
 ImageDraw.Draw(pm).rounded_rectangle([0, 0, plate.width - 1, plate.height - 1], 14, fill=255)
 card.paste(plate, (60, 56), pm)
 
-# Headline and strap line
-h1 = font(bold, 54)
-y = 238
-for line in ["Resin Flooring,", "Waterproofing &", "Paint Works"]:
-    d.text((60, y), line, font=h1, fill="white")
-    y += 66
-d.text((62, y + 18), "ENGINEERING REIMAGINED  ·  NAIROBI, KENYA", font=font(bold, 20), fill=(159, 176, 255))
-d.text((62, y + 52), "Serving Kenya, Uganda, Tanzania, Rwanda, Somalia & Ethiopia", font=font(regular, 21), fill=(210, 218, 240))
+# Slogan, the four services and the web address
+f1 = font(bold, 62)
+d.text((60, 214), "Engineering", font=f1, fill="white")
+d.text((60, 284), "Reimagined...", font=f1, fill="white")
+f2, y = font(bold, 25), 384
+for line in ["Resin Flooring", "Industrial Concrete Flooring & Screeds", "Waterproofing Systems", "Premium Paint Works"]:
+    d.text((62, y), line, font=f2, fill=(222, 228, 245))
+    y += 37
+d.text((62, 552), "viscoteengineering.co.ke", font=font(bold, 25), fill=(159, 176, 255))
 
-out = ROOT / "assets/img/og-image.jpg"
+out = ROOT / "assets/img/share-card-v2.jpg"
 card.save(out, "JPEG", quality=86, optimize=True, progressive=True)
 print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")

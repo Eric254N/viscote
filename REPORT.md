@@ -228,4 +228,5 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 - **Company email:** moved from Cloudflare forwarding to Zoho Mail (Free plan). eric@ and nicholas@ have their own mailboxes and info@ arrives in Eric's. This replaces the forwarding described in section 12. Sending and receiving were tested by the client.
 - **Google:** the sitemap was accepted with 9 pages. The full company name, logo icon and direct page links were added so Google can show them; when they appear is up to Google.
 - **WhatsApp:** phone numbers open a WhatsApp chat, and every page has a chat button.
+- **Link preview picture:** a new card (`share-card-v2.jpg`) with the slogan, the four services and the home page photo replaces `og-image.jpg`.
 - **Old copy removed:** the first Cloudflare project (viscote-engineering.pages.dev) was deleted, so only one website remains.

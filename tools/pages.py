@@ -33,7 +33,7 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{site}/assets/img/og-image.jpg">
+  <meta property="og:image" content="{site}/assets/img/share-card-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -72,7 +72,7 @@ SCHEMA = '  <script type="application/ld+json">\n' + json.dumps({"@context": "ht
      "alternateName": ["VisCote Engineering Solutions Limited", "VisCote' Engineering Solutions", "VisCote", "viscoteengineering.co.ke"],
      "publisher": {"@id": f"{SITE_URL}/#company"}},
     {"@type": "GeneralContractor", "@id": f"{SITE_URL}/#company", "name": NAME, "alternateName": "VisCote",
-     "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo-full.png", "image": f"{SITE_URL}/assets/img/og-image.jpg",
+     "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo-full.png", "image": f"{SITE_URL}/assets/img/share-card-v2.jpg",
      "slogan": "Engineering Reimagined", "foundingDate": "2023-07", "email": "info@viscoteengineering.co.ke",
      "telephone": ["+254707324537", "+254705360851"],
      "sameAs": ["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
