@@ -105,7 +105,7 @@ Bugs found and fixed during testing:
 | **GitHub** | Stores the code and its history | Free |
 | **Vercel** (Hobby plan) | Main live site: global CDN, free HTTPS, and a new deploy every time code is pushed | Free |
 | **Hugging Face Space** (static) | Second copy of the site, kept in sync automatically by `.github/workflows/sync-to-hf.yml` | Free (also covered by your Pro plan) |
-| **Web3Forms** | Sends form messages to `viscoteengineering@gmail.com` | Free, up to 250 messages a month |
+| **Web3Forms** | Sends form messages to `info@viscoteengineering.co.ke` | Free, up to 250 messages a month |
 | Custom domain (optional) | e.g. `viscote.co.ke` (~KES 1,000–1,500 a year) or `viscote.com` (~$10–15 a year) | **Only cost, within the $20 limit** |
 
 The setup files are already in the folder: `vercel.json` (clean URLs, caching, security headers), the Hugging Face front matter at the top of `README.md`, and the GitHub Action.
@@ -229,4 +229,5 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 - **Google:** the sitemap was accepted with 9 pages. The full company name, logo icon and direct page links were added so Google can show them; when they appear is up to Google.
 - **WhatsApp:** phone numbers open a WhatsApp chat, and every page has a chat button.
 - **Link preview picture:** a new card (`share-card-v2.jpg`) with the slogan, the four services and the home page photo replaces `og-image.jpg`.
+- **Form emails:** the forms now use a Web3Forms key created for info@viscoteengineering.co.ke (Zoho) instead of the Gmail address.
 - **Old copy removed:** the first Cloudflare project (viscote-engineering.pages.dev) was deleted, so only one website remains.

@@ -18,7 +18,7 @@ Vercel's Terms of Service, section 4 ("Hobby Plan"), allow the free plan **only 
 |---|---|---|---|---|
 | 1 | **GitHub** (private repository) | Off-site backup of the code and its history, and automatic deploys on every change. The only copy was in the Recycle Bin on 19 Dec. | GitHub account (Joe254h) | Free |
 | 2 | **Cloudflare Pages** | Hosts the live website (CDN, HTTPS) | Cloudflare account; no key in the site | Free |
-| 3 | **Web3Forms** | Sends Callback and Quote form submissions to `viscoteengineering@gmail.com` | **Access key**, pasted into `SITE.web3formsKey` in `assets/js/data.js`. Safe to be public: it only lets people send to that inbox. | Free, 250 submissions a month |
+| 3 | **Web3Forms** | Sends Callback and Quote form submissions to `info@viscoteengineering.co.ke` | **Access key**, pasted into `SITE.web3formsKey` in `assets/js/data.js`. Safe to be public: it only lets people send to that inbox. | Free, 250 submissions a month |
 | 4 | **Domain name** | `viscote.co.ke` (or `.com`) instead of a `*.pages.dev` address | Registrar account (e.g. Truehost, KenyaWebExperts, HostPinnacle) | About KES 999–1,500 a year for `.co.ke` |
 | 5 | **Cloudflare DNS** | Points the domain at the site and at Zoho Mail (Free plan: eric@, nicholas@, with info@ in Eric's mailbox) | Same Cloudflare account | Free |
 | 6 | **OpenStreetMap tiles** (already in use) | The live "Where we work" map | No key. Attribution is shown, as the tile usage policy requires. | Free for normal company-site traffic. If traffic grows a lot, switch to a free MapTiler or Stadia Maps key. |
@@ -71,8 +71,8 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 
 </details>
 
-### Step 3 – Turn on email for the forms (DONE 20 Dec 2026: Web3Forms key added; forms send to viscoteengineering@gmail.com)
-1. Go to https://web3forms.com, enter `viscoteengineering@gmail.com` and confirm the email.
+### Step 3 – Turn on email for the forms (DONE 20 Dec 2026: Web3Forms key added; since 22 Dec 2026 the key belongs to info@viscoteengineering.co.ke)
+1. Go to https://web3forms.com, enter `info@viscoteengineering.co.ke` and confirm the email.
 2. Paste the access key into `SITE.web3formsKey` in `assets/js/data.js`.
 3. Run `python tools/pages.py`, then push. Send a test from the Contact page and check the inbox.
 

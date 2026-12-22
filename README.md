@@ -44,7 +44,7 @@ Then open http://localhost:5500.
 
 ## Make the forms send email (free)
 
-1. Go to https://web3forms.com, enter `viscoteengineering@gmail.com` and get an access key (free plan: 250 messages/month).
+1. Go to https://web3forms.com, enter `info@viscoteengineering.co.ke` and get an access key (free plan: 250 messages/month).
 2. Paste it into `SITE.web3formsKey` in `assets/js/data.js`.
 
 Until then, the forms open the visitor's email app with the message already filled in, so no enquiry is lost.
