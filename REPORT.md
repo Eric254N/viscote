@@ -22,7 +22,7 @@
 | Source | What was used |
 |---|---|
 | Company profile, pages 1–6 | Name, slogan "Engineering Reimagined", July 2023 founding date, both phone numbers, company email, *Who We Are*, *Vision & Philosophy*, the three services, all 7 featured projects, both directors' bios and photos, partner list, and the countries of operation |
-| Company profile, the logo | Cut out of the PDF and made transparent (`logo-mark.png`, `logo-full.png`, `favicon.png`). The brand colours were sampled from it: red `#9b1c1f`, blue `#1d2bd8`, with navy `#0c1e3a` taken from the profile's headings |
+| Company profile, the logo | Cut out of the PDF and made transparent (`logo-mark.png`, `logo-full.png`, `favicon.png`, and the search icon `icon-192.png`). The brand colours were sampled from it: red `#9b1c1f`, blue `#1d2bd8`, with navy `#0c1e3a` taken from the profile's headings |
 | Company profile, project photos | Seven real job-site photos: Dongo Kundu bridge, Dedan Kimathi lab, Piston Pharma, Kasarani stadium and court, Chwele market, SPIRO HQ. Frames and "Galaxy A14" phone watermarks were cropped off |
 | KRA / registry certificates | **Only** the business address: *Vision Plaza, Mombasa Road, South B* and *P.O. Box 52683-00100*. This is the company's registered office, which is public |
 | heruli.co.ke | Layout ideas only. **No** Heruli text, logo, photos, phone numbers or address were copied |

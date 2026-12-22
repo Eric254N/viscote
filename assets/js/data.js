@@ -47,7 +47,7 @@ const BAR_MESSAGES = {
 
 const HOME = {
   hero: {
-    kicker: "VisCote' Engineering Solutions",
+    kicker: "VisCote' Engineering Solutions Limited",
     title: "Engineering Reimagined",
     lead: "Resin Flooring, Industrial Concrete Flooring & Special Screeds, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
     sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
@@ -76,7 +76,7 @@ const HOME = {
   eyebrow: "Engineering Reimagined",
   heroTitle: "Resin Flooring, Concrete Floors & Screeds, Waterproofing & Protective Coatings",
   heroText: "We deliver specialised construction chemical applications for industry, institutions and infrastructure across East Africa.",
-  introTitle: "Welcome To VisCote' Engineering Solutions",
+  introTitle: "Welcome To VisCote' Engineering Solutions Limited",
   introText: "Founded in July 2023, VisCote' pushes the limits of engineering in the construction chemical industry. We follow international best practice, use robust field application techniques and keep investing in research and innovation, so every floor, membrane and coating we apply is built to last.",
   feature: {
     title: "Industrial & Resin Flooring Specialists",

@@ -11,7 +11,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://viscoteengineering.co.ke"  # update after the first deploy / when a custom domain is added
-NAME = "VisCote' Engineering Solutions"
+NAME = "VisCote' Engineering Solutions Limited"  # full name shown by Google next to the logo
 
 # Version tag for CSS/JS links. Assets are cached for a week (vercel.json), so the tag
 # changes whenever their contents change and returning visitors get the new files.
@@ -37,8 +37,8 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,10 @@ HEAD = """<!DOCTYPE html>
 """
 
 TAIL = """
-  <footer id="footer"></footer>
+  <footer id="footer">
+    <!-- Plain links for search engines; layout.js replaces them with the full footer -->
+    <nav aria-label="Pages"><a href="index.html">Home</a> <a href="about.html">About Us</a> <a href="services.html">Services</a> <a href="projects.html">Projects</a> <a href="contact.html">Contact</a></nav>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"></script>
@@ -63,23 +66,26 @@ TAIL = """
 </html>
 """.replace("{v}", V)
 
-SCHEMA = """  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"GeneralContractor","name":"VisCote' Engineering Solutions Limited",
-   "slogan":"Engineering Reimagined","foundingDate":"2023-07","email":"info@viscoteengineering.co.ke",
-   "telephone":["+254707324537","+254705360851"],
-   "sameAs":["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
-   "address":{"@type":"PostalAddress","streetAddress":"Vision Plaza, Mombasa Road","addressLocality":"Nairobi","addressCountry":"KE"},
-   "areaServed":["Kenya","Uganda","Tanzania","Rwanda","Somalia","Ethiopia"],
-   "url":"%s","logo":"%s/assets/img/logo-full.png"}
-  </script>
-""" % (SITE_URL, SITE_URL)
+# Tells Google the site name, logo and business details (home page only, as Google asks).
+SCHEMA = '  <script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": NAME,
+     "alternateName": ["VisCote Engineering Solutions Limited", "VisCote' Engineering Solutions", "VisCote", "viscoteengineering.co.ke"],
+     "publisher": {"@id": f"{SITE_URL}/#company"}},
+    {"@type": "GeneralContractor", "@id": f"{SITE_URL}/#company", "name": NAME, "alternateName": "VisCote",
+     "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo-full.png", "image": f"{SITE_URL}/assets/img/og-image.jpg",
+     "slogan": "Engineering Reimagined", "foundingDate": "2023-07", "email": "info@viscoteengineering.co.ke",
+     "telephone": ["+254707324537", "+254705360851"],
+     "sameAs": ["https://www.linkedin.com/company/viscote-engineering-solutions-limited/"],
+     "address": {"@type": "PostalAddress", "streetAddress": "Vision Plaza, Mombasa Road", "addressLocality": "Nairobi", "addressCountry": "KE"},
+     "areaServed": ["Kenya", "Uganda", "Tanzania", "Rwanda", "Somalia", "Ethiopia"]},
+]}, indent=1) + "\n  </script>\n"
 
 FILTERS = """
           <div class="filter-bar" data-target="#project-grid" data-render="project-filters" role="group" aria-label="Filter projects"></div>"""
 
 PAGES = {
-"index": ("home", f"{NAME} | Resin Flooring, Concrete Floors, Waterproofing & Paint Works in Kenya",
-  "VisCote' Engineering Solutions delivers resin flooring, industrial concrete flooring and special screeds, waterproofing systems and premium paint works across Kenya and East Africa.",
+"index": ("home", f"{NAME} | Resin Flooring & Waterproofing in Kenya",
+  "VisCote' Engineering Solutions Limited delivers resin flooring, industrial concrete flooring and special screeds, waterproofing systems and premium paint works across Kenya and East Africa.",
   """
     <section data-render="hero" aria-label="Introduction"></section>
 
@@ -278,7 +284,7 @@ PAGES = {
     <section class="section"><div class="container-xl"><h1>Our Services</h1><p class="lead-text">This page has moved. <a href="services.html">See all services</a>.</p></div></section>
 """),
 
-"projects": ("projects", f"Featured Projects | {NAME}",
+"projects": ("projects", f"Projects | {NAME}",
   "Bridge deck waterproofing, antistatic and polyurethane flooring, sports court coating and protective paint works delivered by VisCote' across East Africa.",
   """
     <section class="page-head">
@@ -372,13 +378,13 @@ PAGES = {
 # One real page per service, so each can appear in Google under its own address.
 # The heading and text here are what a crawler sees first; layout.js then draws the full page from data.js.
 SERVICE_PAGES = {
-    "resin-flooring": ("Epoxy, Polyurethane & Resin Flooring in Kenya", "Cementitious & Resin Flooring Systems",
+    "resin-flooring": ("Epoxy & Resin Flooring in Kenya", "Cementitious & Resin Flooring Systems",
         "Self-levelling epoxy, polyurethane and antistatic floors for factories, warehouses, laboratories, pharmaceutical plants and showrooms in Kenya and East Africa."),
-    "concrete-flooring": ("Industrial Concrete Flooring & Special Screeds in Kenya", "Industrial Concrete Flooring & Special Screeds",
+    "concrete-flooring": ("Industrial Concrete Flooring in Kenya", "Industrial Concrete Flooring & Special Screeds",
         "Power-floated industrial concrete floors, levelling screeds and special screeds for warehouses, factories and commercial buildings in Kenya and East Africa."),
-    "waterproofing": ("Waterproofing Systems in Kenya: Roofs, Basements, Bridges & Tanks", "Waterproofing Systems For Every Structure",
+    "waterproofing": ("Waterproofing Systems in Kenya", "Waterproofing Systems For Every Structure",
         "Waterproofing for bridge decks, basements, roof slabs and water or chemical tanks in Kenya and East Africa, by VisCote' Engineering Solutions."),
-    "paint-works": ("Protective & Decorative Paint Works in Kenya", "Premium Paint Works & Protective Coatings",
+    "paint-works": ("Paint Works in Kenya", "Premium Paint Works & Protective Coatings",
         "Commercial, structural, protective and decorative paint works, plus sports court coating and line marking, in Kenya and East Africa."),
 }
 _slugs = re.findall(r'^    slug: "([^"]+)"', (ROOT / "assets/js/data.js").read_text(encoding="utf-8"), re.M)

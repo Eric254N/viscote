@@ -16,7 +16,7 @@ DIST = ROOT / "dist"
 FILES = ["index.html", "about.html", "services.html", "service.html",
          "resin-flooring.html", "concrete-flooring.html", "waterproofing.html", "paint-works.html",
          "projects.html", "contact.html", "404.html",
-         "robots.txt", "sitemap.xml", "_headers"]
+         "robots.txt", "sitemap.xml", "_headers", "favicon.ico"]
 DIRS = ["assets"]
 
 if DIST.exists():

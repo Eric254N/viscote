@@ -634,6 +634,7 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 .photo-hero-inner { position: relative; z-index: 1; width: 100%; padding-top: 96px; padding-bottom: 128px; }
 .photo-hero-copy { max-width: 720px; }
 .photo-hero .kicker { color: var(--sky); margin-bottom: 18px; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+@media (max-width: 480px) { .photo-hero .kicker { font-size: clamp(11.5px, 3.45vw, 14px); letter-spacing: .02em; white-space: nowrap; } } /* full company name on one line */
 .photo-hero h1 { color: #fff; font-size: clamp(44px, 5.2vw + 8px, 88px); letter-spacing: -.04em; line-height: 1.02; margin-bottom: 22px; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 .photo-hero .hero-lead { font-size: clamp(19px, .7vw + 14px, 24px); font-weight: 500; color: #fff; max-width: 620px; margin-bottom: 12px; }
 .photo-hero .hero-sub { font-size: clamp(16px, .3vw + 14px, 18px); color: rgba(255, 255, 255, .82); max-width: 580px; margin-bottom: 32px; }
