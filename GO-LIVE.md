@@ -71,6 +71,11 @@ Always deploy `dist/`, never the project folder itself: Wrangler has no ignore f
 
 </details>
 
+### Own email sender for the forms (built 22 Dec 2026)
+`functions/api/enquiry.js` sends the forms through Resend from `website@viscoteengineering.co.ke`; Web3Forms stays as a backup if it fails.
+It switches on when the Cloudflare Pages project has a secret named `RESEND_API_KEY` and the site is published again. Run `wrangler pages deploy` from this folder, so Cloudflare finds `functions/`.
+Free limit: 100 emails a day, 3,000 a month (checked 22 Dec 2026).
+
 ### Step 3 – Turn on email for the forms (DONE 20 Dec 2026: Web3Forms key added; since 22 Dec 2026 the key belongs to info@viscoteengineering.co.ke)
 1. Go to https://web3forms.com, enter `info@viscoteengineering.co.ke` and confirm the email.
 2. Paste the access key into `SITE.web3formsKey` in `assets/js/data.js`.

@@ -123,7 +123,8 @@
     if (msg && need && !msg.value) msg.value = `Area to protect: ${need}.\nSize (approx. m²): \nLocation: \nCurrent condition: `;
   })();
 
-  /* Forms: Web3Forms when a key is set, otherwise open the visitor's email app pre-filled */
+  /* Forms: our own sender (functions/api/enquiry.js) first, Web3Forms if that fails,
+     otherwise open the visitor's email app pre-filled */
   $$(".site-form").forEach((form) => {
     const status = $(".form-status", form);
     const say = (msg, type) => { if (status) { status.textContent = msg; status.className = `form-status ${type || ""}`; } };
@@ -154,12 +155,21 @@
       if (SITE.web3formsKey) {
         btn.disabled = true; btn.innerHTML = "Sending…";
         try {
-          data.append("access_key", SITE.web3formsKey);
-          data.append("subject", subject);
-          data.append("from_name", SITE.legalName);
-          const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
-          const j = await r.json();
-          if (!j.success) throw new Error(j.message || "Could not send");
+          data.append("form_type", form.dataset.type || "");
+          let sent = false;
+          try {
+            const own = await fetch("/api/enquiry", { method: "POST", body: data });
+            sent = own.ok && (await own.json()).success === true;
+          } catch { /* fall through to the backup */ }
+          if (!sent) {
+            data.delete("form_type");
+            data.append("access_key", SITE.web3formsKey);
+            data.append("subject", subject);
+            data.append("from_name", SITE.legalName);
+            const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
+            const j = await r.json();
+            if (!j.success) throw new Error(j.message || "Could not send");
+          }
           form.reset();
           say("Thank you! Your message has been sent. We will get back to you shortly.", "success");
         } catch (err) {
