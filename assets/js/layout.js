@@ -63,7 +63,7 @@
   const navItems = [
     { key: "home", label: "Home", href: "index.html" },
     { key: "about", label: "About Us", href: "about.html" },
-    { key: "services", label: "Services", href: "services.html", children: SERVICES.map((s) => ({ label: s.title, href: `service.html?s=${s.slug}` })) },
+    { key: "services", label: "Services", href: "services.html", children: SERVICES.map((s) => ({ label: s.title, href: `${s.slug}.html` })) },
     { key: "projects", label: "Projects", href: "projects.html" },
     { key: "contact", label: "Contact", href: "contact.html" },
   ];
@@ -135,11 +135,11 @@
   const serviceCard = (s, i) => `
     <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="${(i % 4) * 100}">
       <article class="service-card">
-        <a href="service.html?s=${s.slug}" class="card-img" tabindex="-1" aria-hidden="true"><img src="${s.image}" alt="" loading="lazy"></a>
+        <a href="${s.slug}.html" class="card-img" tabindex="-1" aria-hidden="true"><img src="${s.image}" alt="" loading="lazy"></a>
         <p class="eyebrow">${s.short}</p>
-        <h3><a href="service.html?s=${s.slug}">${s.title}</a></h3>
+        <h3><a href="${s.slug}.html">${s.title}</a></h3>
         <p>${s.summary}</p>
-        <a href="service.html?s=${s.slug}" class="btn-brand">View This Service <i class="bi bi-arrow-right"></i></a>
+        <a href="${s.slug}.html" class="btn-brand">View This Service <i class="bi bi-arrow-right"></i></a>
       </article>
     </div>`;
 
@@ -253,7 +253,7 @@
           ${p ? `<div class="finder-proof">${p.stock ? "" : `<img src="${p.image}" alt="" loading="lazy">`}<div><span class="mono">We've done this</span><strong>${p.title}</strong><small>${p.place}</small></div></div>` : ""}
           <div class="finder-actions">
             <a class="btn-brand" href="contact.html?service=${encodeURIComponent(s.title)}&need=${encodeURIComponent(f.label)}">Request a site survey <i class="bi bi-arrow-right"></i></a>
-            <a class="link-arrow" href="service.html?s=${s.slug}">About this service <i class="bi bi-arrow-right"></i></a>
+            <a class="link-arrow" href="${s.slug}.html">About this service <i class="bi bi-arrow-right"></i></a>
           </div>
           <p class="fine">Every site is assessed before a system is specified.</p>`;
       };
@@ -263,7 +263,31 @@
       }));
       show(0);
     },
-    "proof": (el) => (el.innerHTML = `<div class="container-xl"><ul>${HOME.proof.map((f) => `<li><strong>${f[0]}</strong><span>${f[1]}</span></li>`).join("")}</ul></div>`),
+    "facts": (el) => {
+      const f = HOME.facts, count = (v) => {
+        const m = String(v).match(/^(\d+)(.*)$/);
+        return `<strong class="fact-num" data-count="${m[1]}" data-suffix="${m[2]}">${v}</strong>`;
+      };
+      el.innerHTML = `
+        <div class="container-xl">
+          <h2 data-aos="fade-up">${f.title}</h2>
+          <div class="facts-grid">
+            <article class="fact fact-reach" data-aos="fade-up">
+              ${count(SITE.countries.length)}
+              <h3>East African countries</h3>
+              <ul>${SITE.countries.map((c) => `<li>${c}</li>`).join("")}</ul>
+            </article>
+            <article class="fact fact-services" data-aos="fade-up" data-aos-delay="100">
+              ${count(SERVICES.length)}
+              <h3>Specialist domains</h3>
+              <ul>${SERVICES.map((x) => `<li><a href="${x.slug}.html"><i class="bi ${x.icon}" aria-hidden="true"></i> ${x.band}</a></li>`).join("")}</ul>
+            </article>
+            <article class="fact" data-aos="fade-up">${count(f.experience[0])}<h3>${f.experience[1]}</h3><p>${f.experience[2]}</p></article>
+            <article class="fact" data-aos="fade-up" data-aos-delay="100">${count(PROJECTS.length)}<h3>${f.projects[0]}</h3><p>${f.projects[1]}</p></article>
+            <article class="fact" data-aos="fade-up" data-aos-delay="200">${count(f.founded[0])}<h3>${f.founded[1]}</h3><p>${f.founded[2]}</p></article>
+          </div>
+        </div>`;
+    },
     "anatomy": (el) => (el.innerHTML = anatomy(svc(el.dataset.service) || SERVICES[0])),
     "coverage": (el) => {
       // Live, zoomable OpenStreetMap (Leaflet) with the six countries shaded and verified pins.
@@ -291,9 +315,9 @@
     "capabilities": (el) => (el.innerHTML = `
       <div class="cap-card">
         <h2 class="mono"><i class="bi bi-layers"></i> Systems we apply</h2>
-        <ul>${SERVICES.map((s) => `<li><a href="service.html?s=${s.slug}">${s.title}</a><span>${s.short}</span></li>`).join("")}
-          <li><a href="service.html?s=resin-flooring">Antistatic / ESD flooring</a><span>Laboratories & sensitive equipment</span></li>
-          <li><a href="service.html?s=paint-works">Sports court coating</a><span>Courts & line marking</span></li>
+        <ul>${SERVICES.map((s) => `<li><a href="${s.slug}.html">${s.title}</a><span>${s.short}</span></li>`).join("")}
+          <li><a href="resin-flooring.html">Antistatic / ESD flooring</a><span>Laboratories & sensitive equipment</span></li>
+          <li><a href="paint-works.html">Sports court coating</a><span>Courts & line marking</span></li>
         </ul>
         <div class="cap-cta"><p>Need a system specified for your floor, roof or structure?</p><a href="contact.html" class="btn-brand w-100"><i class="bi bi-clipboard-check"></i> Request a site survey</a></div>
       </div>`),
@@ -304,7 +328,7 @@
         <div class="col-lg-6" data-aos="fade-up">
           <h2>${f.title}</h2>
           <p class="lead-text">${f.text}</p>
-          <a href="service.html?s=${f.slug}" class="btn-brand">Learn More <i class="bi bi-arrow-right"></i></a>
+          <a href="${f.slug}.html" class="btn-brand">Learn More <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame"><img src="${f.image}" alt="Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi" loading="lazy"></div><figcaption class="photo-cap">Self-levelling blue epoxy floor at SPIRO Headquarters, Mombasa Road, Nairobi</figcaption></figure></div>`;
     },
@@ -355,7 +379,7 @@
           <h2>${s.title}</h2>
           <p class="lead-text">${s.intro[0]}</p>
           <ul class="check-list">${s.benefits.slice(0, 4).map((b) => `<li><i class="bi bi-check2-circle"></i> ${b[0]}</li>`).join("")}</ul>
-          <a href="service.html?s=${s.slug}" class="btn-brand">View This Service <i class="bi bi-arrow-right"></i></a>
+          <a href="${s.slug}.html" class="btn-brand">View This Service <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>`).join("")),
     "contact-info": (el) => (el.innerHTML = `
@@ -367,14 +391,10 @@
     "cta-band": (el) => (el.outerHTML = ctaBand()),
   };
 
-  /* Service detail page (service.html?s=slug) */
+  /* Service detail pages (resin-flooring.html, waterproofing.html, ...) */
   const detail = $("[data-render='service-detail']");
   if (detail) {
-    const slug = new URLSearchParams(location.search).get("s");
-    const s = svc(slug) || SERVICES[0];
-    document.title = `${s.title} – ${SITE.shortLegal}`;
-    const md = $('meta[name="description"]');
-    if (md) md.setAttribute("content", s.summary);
+    const s = svc(detail.dataset.slug) || SERVICES[0]; // title and description are in the page itself
     $$(".nav-link").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "services.html"));
     const rel = (s.projects || []).map(proj).filter(Boolean);
     detail.innerHTML = `
@@ -483,7 +503,7 @@
           </div>
           <div class="col-lg-3 col-md-4">
             <h4>Services</h4>
-            <ul>${SERVICES.map((s) => `<li><a href="service.html?s=${s.slug}">${s.title}</a></li>`).join("")}</ul>
+            <ul>${SERVICES.map((s) => `<li><a href="${s.slug}.html">${s.title}</a></li>`).join("")}</ul>
           </div>
           <div class="col-lg-2 col-md-4">
             <h4>Company</h4>

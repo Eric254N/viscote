@@ -215,3 +215,11 @@ The setup files are already in the folder: `vercel.json` (clean URLs, caching, s
 - **About page photo:** the Turkana court photo was replaced with a corporate image that matches the vision of precision and enduring quality: engineers measuring and checking a concrete wall (Unsplash ZYUcxbMeaIY, Unsplash License), captioned as illustrative.
 - **Domain live (20 Dec 2026):** https://viscoteengineering.co.ke (and www.) is registered at Truehost in VisCote's name, with DNS on Cloudflare (Eric's account, Free plan: nameservers harmony/yisroel.ns.cloudflare.com) and attached to the Pages project viscote-engineering (viscote-engineering-cpi.pages.dev) with HTTPS. Canonical links, the sitemap, robots.txt and the Hugging Face Space now point to the domain. Email forwarding for info@ → viscoteengineering@gmail.com is being set up in Cloudflare Email Routing and needs the Gmail verification link clicked.
 - **info@ email live:** Cloudflare Email Routing forwards info@viscoteengineering.co.ke to viscoteengineering@gmail.com (destination verified by Eric). The rule is enabled and the MX, SPF and DKIM records are published. Mail can be received at info@; replies are sent from the Gmail address unless a mailbox such as Truehost Workplace is added later.
+
+## 13. Update of 22 Dec 2026
+
+- **At a glance:** the plain facts strip on Home and About is now a section of cards: countries by name, the four services as links, combined director experience, featured projects and founding year. Countries, services and projects are counted from `data.js`.
+- **Service pages:** each service has its own address (`/resin-flooring`, `/concrete-flooring`, `/waterproofing`, `/paint-works`) with its own title and description, and is in the sitemap. Before, all four shared `/service`, so Google would have treated them as one page. Old `service?s=` links redirect.
+- **About picture:** replaced with the client's four-panel picture, shown whole. Its source and licence still need confirming.
+- **Correction:** the Engineers Board of Kenya mention was still in Eric's bio after the 20 Dec update. It is now removed.
+

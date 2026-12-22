@@ -4,6 +4,8 @@ Run from the site folder:  python tools/pages.py
 Text, services, projects and contact details live in assets/js/data.js;
 the header, footer, cards and service pages are rendered by assets/js/layout.js.
 """
+import re
+import json
 from pathlib import Path
 import hashlib
 
@@ -81,7 +83,7 @@ PAGES = {
   """
     <section data-render="hero" aria-label="Introduction"></section>
 
-    <section class="proof" aria-label="Key facts" data-render="proof"></section>
+    <section class="section facts-section" data-render="facts"></section>
 
     <div data-render="info-bar"></div>
 
@@ -171,14 +173,14 @@ PAGES = {
               <p>To redefine expectations in the construction chemical field by delivering flawless specialised applications, building enduring stakeholder trust, and engineering resilient solutions that withstand the test of time and environment.</p>
             </div>
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame tall"><img src="assets/img/about-precision.webp" alt="Engineers in hard hats measuring and checking a concrete block wall on site"></div><figcaption class="photo-cap">Precision on site: engineers measuring and checking a concrete wall (illustrative photo)</figcaption></figure></div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150"><figure class="photo-fig"><div class="media-frame collage"><img src="assets/img/about-process.webp" width="1600" height="900" alt="Four stages of floor coating work: grinding around a column, sealing an edge by brush, machine grinding a concrete floor, and rolling on a dark glossy coating"></div><figcaption class="photo-cap">From preparation to finish: edge grinding, brush sealing, floor grinding and rolling on the coating (illustrative photos)</figcaption></figure></div>
         </div>
       </div>
     </section>
 
     <div data-render="info-bar"></div>
 
-    <section class="proof" aria-label="Key facts" data-render="proof"></section>
+    <section class="section facts-section" data-render="facts"></section>
 
     <section class="section" data-bar="team">
       <div class="container-xl">
@@ -270,10 +272,10 @@ PAGES = {
     <div data-render="cta-band"></div>
 """),
 
-"service": ("services", f"Service | {NAME}",
+"service": ("services", f"Services | {NAME}",
   "Specialist resin flooring, concrete floors and screeds, waterproofing and paint works by VisCote' Engineering Solutions.",
   """
-    <div data-render="service-detail"></div>
+    <section class="section"><div class="container-xl"><h1>Our Services</h1><p class="lead-text">This page has moved. <a href="services.html">See all services</a>.</p></div></section>
 """),
 
 "projects": ("projects", f"Featured Projects | {NAME}",
@@ -367,10 +369,41 @@ PAGES = {
 """),
 }
 
+# One real page per service, so each can appear in Google under its own address.
+# The heading and text here are what a crawler sees first; layout.js then draws the full page from data.js.
+SERVICE_PAGES = {
+    "resin-flooring": ("Epoxy, Polyurethane & Resin Flooring in Kenya", "Cementitious & Resin Flooring Systems",
+        "Self-levelling epoxy, polyurethane and antistatic floors for factories, warehouses, laboratories, pharmaceutical plants and showrooms in Kenya and East Africa."),
+    "concrete-flooring": ("Industrial Concrete Flooring & Special Screeds in Kenya", "Industrial Concrete Flooring & Special Screeds",
+        "Power-floated industrial concrete floors, levelling screeds and special screeds for warehouses, factories and commercial buildings in Kenya and East Africa."),
+    "waterproofing": ("Waterproofing Systems in Kenya: Roofs, Basements, Bridges & Tanks", "Waterproofing Systems For Every Structure",
+        "Waterproofing for bridge decks, basements, roof slabs and water or chemical tanks in Kenya and East Africa, by VisCote' Engineering Solutions."),
+    "paint-works": ("Protective & Decorative Paint Works in Kenya", "Premium Paint Works & Protective Coatings",
+        "Commercial, structural, protective and decorative paint works, plus sports court coating and line marking, in Kenya and East Africa."),
+}
+_slugs = re.findall(r'^    slug: "([^"]+)"', (ROOT / "assets/js/data.js").read_text(encoding="utf-8"), re.M)
+assert set(_slugs) == set(SERVICE_PAGES), "SERVICES in data.js and SERVICE_PAGES must list the same services"
+for slug, (title, heading, desc) in SERVICE_PAGES.items():
+    PAGES[slug] = ("services", f"{title} | {NAME}", desc, f"""
+    <div data-render="service-detail" data-slug="{slug}">
+      <section class="section"><div class="container-xl"><h1>{heading}</h1><p class="lead-text">{desc}</p></div></section>
+    </div>
+""")
+
+# Old links such as service?s=waterproofing go to the new page; the old address itself stays out of Google.
+OLD_SERVICE = """
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var s = new URLSearchParams(location.search).get("s"), ok = %s;
+      location.replace(ok.indexOf(s) > -1 ? s + ".html" : "services.html");
+    })();
+  </script>""" % json.dumps(list(SERVICE_PAGES))
+
 for key, (nav, title, desc, body) in PAGES.items():
     url = SITE_URL + ("/" if key == "index" else f"/{key}")
     head = HEAD.format(title=title.replace('"', "&quot;"), desc=desc.replace('"', "&quot;"), url=url, name=NAME,
-                       site=SITE_URL, v=V, extra_head=SCHEMA if key == "index" else "")
+                       site=SITE_URL, v=V, extra_head=SCHEMA if key == "index" else OLD_SERVICE if key == "service" else "")
     html = f'{head}<body data-page="{nav}">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header id="header"></header>\n\n  <main id="main">\n{body}\n  </main>\n{TAIL}'
     (ROOT / f"{key}.html").write_text(html, encoding="utf-8")
     print("wrote", f"{key}.html")

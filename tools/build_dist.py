@@ -14,6 +14,7 @@ DIST = ROOT / "dist"
 
 # Allowlist: everything else stays out of the deploy.
 FILES = ["index.html", "about.html", "services.html", "service.html",
+         "resin-flooring.html", "concrete-flooring.html", "waterproofing.html", "paint-works.html",
          "projects.html", "contact.html", "404.html",
          "robots.txt", "sitemap.xml", "_headers"]
 DIRS = ["assets"]

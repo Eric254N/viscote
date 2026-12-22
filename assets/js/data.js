@@ -52,11 +52,13 @@ const HOME = {
     lead: "Resin Flooring, Industrial Concrete Flooring & Special Screeds, Waterproofing And Protective Coatings for industry, institutions and infrastructure across East Africa.",
     sub: "From factory floors and laboratories to roof slabs, bridge decks and sports courts, we apply systems built to withstand time and environment.",
   },
-  proof: [
-    ["6", "East African countries"],
-    ["July 2023", "Founded in Nairobi"],
-    ["4", "Specialist domains: resin floors, concrete & screeds, waterproofing, coatings"],
-  ],
+  // "At a glance" section. Countries, services and projects are counted from the lists in this file.
+  facts: {
+    title: "VisCote' At A Glance",
+    experience: ["18+", "Years of combined director experience", "Across complex construction, project management and construction chemicals."],
+    projects: ["Featured projects", "Bridge deck, laboratory, pharmaceutical, showroom and sports court work."],
+    founded: ["2023", "Founded in Nairobi", "Established in July 2023, with our head office at Vision Plaza, Mombasa Road."],
+  },
   // Hero background: Unsplash photo by Tommy Bond (unsplash.com/photos/SlpgFJWArNE, Unsplash License: free commercial use),
   // colour-graded to the brand blue with tools/grade_hero_stock.py. Wide for tablets/computers, tall for phones.
   heroImage: local("hero-hall.webp"),
@@ -255,7 +257,7 @@ const MAP_PINS = [
 
 const DIRECTORS = [
   { name: "Eng. Erick Ngesa", role: "CEO & Managing Director",
-    bio: "A civil engineer registered with the Engineers Board of Kenya, Erick holds a Master's degree in Project Management from the University of Cape Town. With over 8 years of hands-on experience in complex construction and large-scale project management, he leads corporate strategy and engineering excellence at VisCote'." },
+    bio: "A civil engineer, Erick holds a Master's degree in Project Management from the University of Cape Town. With over 8 years of hands-on experience in complex construction and large-scale project management, he leads corporate strategy and engineering excellence at VisCote'." },
   { name: "Mr. Nicholas Omondi", role: "Operations Director",
     bio: "Nicholas leads logistics and cross-border delivery. With more than 10 years of specialised experience in the construction chemical industry, he has earned deep trust among clients and partners, and has expanded VisCote' operations into Tanzania, Uganda, Rwanda, Somalia and Ethiopia." },
 ];
