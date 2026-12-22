@@ -84,7 +84,7 @@ FILTERS = """
           <div class="filter-bar" data-target="#project-grid" data-render="project-filters" role="group" aria-label="Filter projects"></div>"""
 
 PAGES = {
-"index": ("home", f"{NAME} | Resin Flooring & Waterproofing in Kenya",
+"index": ("home", NAME,
   "VisCote' Engineering Solutions Limited delivers resin flooring, industrial concrete flooring and special screeds, waterproofing systems and premium paint works across Kenya and East Africa.",
   """
     <section data-render="hero" aria-label="Introduction"></section>
