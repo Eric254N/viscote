@@ -580,8 +580,9 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 .finder-actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 8px; }
 .finder-actions .link-arrow { color: #fff; }
 .finder-result .fine { color: rgba(255, 255, 255, .6); margin-bottom: 0; }
-@media (max-width: 991.98px) { .finder { grid-template-columns: 1fr; } .finder-result { position: static; } }
-@media (max-width: 575.98px) { .finder-options { grid-template-columns: 1fr; } }
+@media (max-width: 991.98px) { .finder { grid-template-columns: minmax(0, 1fr); } .finder-result { position: static; } }
+@media (max-width: 575.98px) { .finder-options { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359.98px) { .finder-result { padding: 24px 18px; } .finder-actions .btn-brand { white-space: normal; } .finder-proof { flex-wrap: wrap; } }
 
 /* let the projects grid columns shrink on narrow phones (no sideways scroll at 375px) */
 .projects-layout > * { min-width: 0; }
