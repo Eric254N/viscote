@@ -67,6 +67,8 @@ TAIL = """
 """.replace("{v}", V)
 
 # Tells Google the site name, logo and business details (home page only, as Google asks).
+# Proves to Google Search Console that Eric's account owns the site. Keep it: removing it ends his access.
+GOOGLE_VERIFY = '  <meta name="google-site-verification" content="eSh6PZqf25hyb8-ZfOhOmXiNbWGIYYuFaHO8duS2Tik">\n'
 SCHEMA = '  <script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": NAME,
      "alternateName": ["VisCote Engineering Solutions Limited", "VisCote' Engineering Solutions", "VisCote", "viscoteengineering.co.ke"],
@@ -409,7 +411,7 @@ OLD_SERVICE = """
 for key, (nav, title, desc, body) in PAGES.items():
     url = SITE_URL + ("/" if key == "index" else f"/{key}")
     head = HEAD.format(title=title.replace('"', "&quot;"), desc=desc.replace('"', "&quot;"), url=url, name=NAME,
-                       site=SITE_URL, v=V, extra_head=SCHEMA if key == "index" else OLD_SERVICE if key == "service" else "")
+                       site=SITE_URL, v=V, extra_head=GOOGLE_VERIFY + SCHEMA if key == "index" else OLD_SERVICE if key == "service" else "")
     html = f'{head}<body data-page="{nav}">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header id="header"></header>\n\n  <main id="main">\n{body}\n  </main>\n{TAIL}'
     (ROOT / f"{key}.html").write_text(html, encoding="utf-8")
     print("wrote", f"{key}.html")
