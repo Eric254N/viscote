@@ -166,7 +166,8 @@ PAGES = {
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>About Us</span></nav>
         <p class="eyebrow">Who We Are</p>
-        <h1>Engineering reimagined for East Africa</h1>
+        <h1>About VisCote' Engineering Solutions Limited</h1>
+        <p class="page-sub">Engineering reimagined for East Africa</p>
       </div>
     </section>
 
@@ -245,7 +246,8 @@ PAGES = {
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Services</span></nav>
         <p class="eyebrow">What We Do</p>
-        <h1>Specialist Construction Chemical Applications</h1>
+        <h1>Our Services</h1>
+        <p class="page-sub">Specialist Construction Chemical Applications</p>
         <p class="lead-text">We provide highly advanced technical applications across four core domains, for industry, institutions and public infrastructure.</p>
       </div>
     </section>
@@ -287,13 +289,14 @@ PAGES = {
 """),
 
 "projects": ("projects", f"Projects | {NAME}",
-  "Bridge deck waterproofing, antistatic and polyurethane flooring, sports court coating and protective paint works delivered by VisCote' across East Africa.",
+  "Flooring, deck coating and waterproofing projects by VisCote' for hospitals, factories, laboratories, showrooms and bridges across East Africa.",
   """
     <section class="page-head">
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Projects</span></nav>
-        <p class="eyebrow">Featured Projects</p>
-        <h1>Proven In Hospitals, Factories, Labs & Bridges</h1>
+        <p class="eyebrow">Featured Work</p>
+        <h1>Our Projects</h1>
+        <p class="page-sub">Proven In Hospitals, Factories, Labs &amp; Bridges</p>
         <p class="lead-text">A selection of flooring, waterproofing and coating projects delivered for public, institutional and private clients.</p>
       </div>
     </section>
@@ -322,7 +325,8 @@ PAGES = {
           <div class="col-lg-5" data-aos="fade-up">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Contact</span></nav>
             <p class="eyebrow">Get In Touch</p>
-            <h1>Let's Talk</h1>
+            <h1>Contact Us</h1>
+            <p class="page-sub">Let's Talk</p>
             <p class="lead-text">Tell us about your floor, roof, basement or facade. We respond quickly with expert advice and a clear quotation.</p>
             <ul class="contact-list" data-render="contact-info"></ul>
           </div>
@@ -408,10 +412,24 @@ OLD_SERVICE = """
     })();
   </script>""" % json.dumps(list(SERVICE_PAGES))
 
+# Breadcrumb labels for Google: the same path the visitor sees at the top of each page.
+CRUMBS = {"about": "About Us", "services": "Our Services", "projects": "Our Projects", "contact": "Contact Us"}
+def breadcrumbs(key):
+    if key in CRUMBS:
+        path = [(key, CRUMBS[key])]
+    elif key in SERVICE_PAGES:
+        path = [("services", CRUMBS["services"]), (key, SERVICE_PAGES[key][1])]
+    else:
+        return ""
+    items = [{"@type": "ListItem", "position": n, "name": name, "item": f"{SITE_URL}/{slug}"}
+             for n, (slug, name) in enumerate([("", "Home"), *path], 1)]
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return '  <script type="application/ld+json">' + json.dumps(data) + "</script>\n"
+
 for key, (nav, title, desc, body) in PAGES.items():
     url = SITE_URL + ("/" if key == "index" else f"/{key}")
     head = HEAD.format(title=title.replace('"', "&quot;"), desc=desc.replace('"', "&quot;"), url=url, name=NAME,
-                       site=SITE_URL, v=V, extra_head=GOOGLE_VERIFY + SCHEMA if key == "index" else OLD_SERVICE if key == "service" else "")
+                       site=SITE_URL, v=V, extra_head=GOOGLE_VERIFY + SCHEMA if key == "index" else OLD_SERVICE if key == "service" else breadcrumbs(key))
     html = f'{head}<body data-page="{nav}">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header id="header"></header>\n\n  <main id="main">\n{body}\n  </main>\n{TAIL}'
     (ROOT / f"{key}.html").write_text(html, encoding="utf-8")
     print("wrote", f"{key}.html")

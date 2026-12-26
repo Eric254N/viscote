@@ -252,6 +252,7 @@ body.header-hidden .info-bar-wrap { top: 12px; }
 .page-head { padding: 80px 0 40px; }
 .page-head h1 { max-width: 900px; }
 .page-head .lead-text { max-width: 820px; color: var(--muted); }
+.page-sub { font-size: clamp(20px, 1vw + 14px, 28px); line-height: 1.35; font-weight: 500; color: var(--ink); max-width: 820px; margin: 0 0 14px; }
 .crumbs { font-size: 15px; color: var(--muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--red); }
