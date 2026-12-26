@@ -40,7 +40,7 @@ const SITE = {
 const BAR_MESSAGES = {
   default: "Engineering reimagined...",
   services: "Resin floors, concrete & screeds, waterproofing & coatings",
-  projects: "Trusted on bridges, labs, factories & courts",
+  projects: "Trusted in hospitals, factories, labs & bridges",
   band: "Built to withstand time and environment",
   team: "The people behind VisCote'",
 };
@@ -56,7 +56,7 @@ const HOME = {
   facts: {
     title: "VisCote' At A Glance",
     experience: ["18+", "Years of combined director experience", "Across complex construction, project management and construction chemicals."],
-    projects: ["Featured projects", "Bridge deck, laboratory, pharmaceutical, showroom and sports court work."],
+    projects: ["Featured projects", "Hospital, food and beverage, laboratory, showroom, marine and bridge deck work."],
     founded: ["2023", "Founded in Nairobi", "Established in July 2023, with our head office at Vision Plaza, Mombasa Road."],
   },
   // Hero background: Unsplash photo by Tommy Bond (unsplash.com/photos/SlpgFJWArNE, Unsplash License: free commercial use),
@@ -219,6 +219,25 @@ const PROJECT_SECTORS = [
 ];
 
 const PROJECTS = [
+  // stock: true = the photo is not of the job itself; the card shows "Illustrative photo".
+  { id: "movit-uganda", sector: "industrial", demand: "Production floors need a finish that is even, clean and able to take daily traffic.", cat: "flooring", tag: "Resin Flooring", title: "Technical Finish (TF) Flooring – Movit Uganda", place: "Uganda", image: local("project-movit-uganda.webp"), stock: true,
+    text: "A Technical Finish (TF) floor system applied across the facility's floors, giving a smooth, uniform and easily maintained working surface." },
+  { id: "kenya-meat-commission", sector: "industrial", demand: "Meat processing floors face constant washing, organic residue and heavy movement.", cat: "flooring", tag: "Resin Flooring", title: "4mm CPU MF Flooring – Kenya Meat Commission", place: "Kenya", image: local("project-kenya-meat-commission.webp"),
+    text: "A 4mm CPU MF (cementitious polyurethane) floor, trowelled and rolled by our team into a dense, continuous surface suited to demanding food-processing areas." },
+  { id: "azam-sea-link", sector: "infrastructure", demand: "Ship decks meet salt water, sun and foot traffic every day at sea.", cat: "flooring", tag: "Deck Coating", title: "Deckshield LXP Deck Coating – Azam Sea Link One", place: "Tanzania", image: local("project-azam-sea-link.webp"), stock: true,
+    text: "Deckshield LXP applied to the ship's deck as a continuous protective coating for an exposed marine environment." },
+  { id: "diani-beach-hospital", sector: "institutional", demand: "Hospital floors must be hygienic, easy to clean and comfortable under steady foot traffic.", cat: "flooring", tag: "Resin Flooring", title: "Nitoflor SL2000 Flooring – Diani Beach Hospital", place: "Diani, Kenya", image: local("project-diani-beach-hospital.webp"), stock: true,
+    text: "Nitoflor SL2000, a self-smoothing epoxy floor topping, laid as a seamless surface that leaves no joints for dirt to collect in." },
+  { id: "aga-khan-mombasa", sector: "institutional", demand: "Operating theatres call for floors that can be cleaned thoroughly and often.", cat: "flooring", tag: "Resin Flooring", title: "Theatre Room Flooring – Aga Khan Hospital, Mombasa", place: "Mombasa, Kenya", image: local("project-aga-khan-mombasa.webp"),
+    text: "Nitoflor SL2000 self-smoothing epoxy installed in the theatre rooms, creating a glossy, joint-free floor that supports strict cleaning routines." },
+  { id: "united-millers", sector: "industrial", demand: "Milling facilities need tough floors that stay clean and clearly zoned.", cat: "flooring", tag: "Resin Flooring", title: "4mm PU Epoxy Flooring – United Millers", place: "Nakuru, Kenya", image: local("project-united-millers.webp"),
+    text: "A 4mm PU epoxy floor finished in green with contrasting grey walkways, combining a hard-wearing surface with clear separation of work areas." },
+  { id: "toyota-kenya-eldoret", sector: "institutional", demand: "A vehicle showroom floor must look immaculate while carrying cars and visitors.", cat: "flooring", tag: "Resin Flooring", title: "ExTech SL2000 Showroom Flooring – Toyota Kenya", place: "Eldoret, Kenya", image: local("project-toyota-kenya-eldoret.webp"), stock: true,
+    text: "ExTech SL2000 applied to the showroom floor for a smooth, refined finish that complements the vehicles on display." },
+  { id: "mtrh-laboratory", sector: "institutional", demand: "Laboratory floors must cope with spills, frequent cleaning and continuous use.", cat: "flooring", tag: "Resin Flooring", title: "Sikafloor-264 Laboratory Flooring – Moi Teaching & Referral Hospital", place: "Eldoret, Kenya", image: local("project-mtrh-laboratory.webp"), stock: true,
+    text: "Sikafloor-264, a coloured two-part epoxy resin, applied to the laboratory floors for a seamless, hard-wearing and easily cleaned finish." },
+  { id: "kenya-wine-agencies", sector: "industrial", demand: "Beverage production areas combine wet conditions, regular washing and heavy equipment.", cat: "flooring", tag: "Resin Flooring", title: "4mm PU Epoxy Flooring – Kenya Wine Agencies Limited", place: "Kenya", image: local("project-kenya-wine-agencies.webp"), stock: true,
+    text: "A 4mm PU epoxy floor laid as a robust, continuous surface for the demands of beverage production." },
   { id: "dongo-kundu", sector: "infrastructure", demand: "Coastal salinity and constant traffic stress on a marine bridge deck.", cat: "waterproofing", tag: "Waterproofing Systems", title: "Bridge Deck Waterproofing – Dongo Kundu Bridge", place: "Mombasa, Kenya", image: local("bridge-deck.webp"),
     text: "A high-performance waterproofing system that seals the deck and protects its reinforcement." },
   { id: "antistatic-lab", sector: "institutional", demand: "Static-sensitive research equipment in university laboratories.", cat: "flooring", tag: "Resin Flooring", title: "Antistatic Epoxy – Dedan Kimathi University", place: "Nyeri, Kenya", image: local("antistatic-lab.webp"),

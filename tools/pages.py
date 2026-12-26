@@ -293,7 +293,7 @@ PAGES = {
       <div class="container-xl" data-aos="fade-up">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Projects</span></nav>
         <p class="eyebrow">Featured Projects</p>
-        <h1>Proven On Bridges, Labs, Factories & Courts</h1>
+        <h1>Proven In Hospitals, Factories, Labs & Bridges</h1>
         <p class="lead-text">A selection of flooring, waterproofing and coating projects delivered for public, institutional and private clients.</p>
       </div>
     </section>
